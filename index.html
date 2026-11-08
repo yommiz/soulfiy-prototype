@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1B1817">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Soulfiy prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#1B1817;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+#stage{position:absolute;left:50%;top:50%;width:390px;height:844px;transform-origin:center center;overflow:hidden;background:#23201F;color:#F9F8F6;font-family:'Instrument Sans',sans-serif}
+.layer{position:absolute;inset:0;overflow:hidden;display:none}
+button{font-family:'Instrument Sans',sans-serif;-webkit-appearance:none;appearance:none}
+.scr::-webkit-scrollbar{display:none}
+@keyframes floatA{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-8px)}}
+@keyframes floatB{0%,100%{transform:translate(0,0)}50%{transform:translate(-4px,7px)}}
+@keyframes sway{0%{transform:translateX(-20px)}100%{transform:translateX(20px)}}
+@media (prefers-reduced-motion: reduce){.fl,.sw{animation:none !important}}
+.hs{position:absolute;top:0;width:56px;height:56px;z-index:100}
+#logBox{position:absolute;inset:0;z-index:200;background:rgba(10,8,8,0.96);display:none;flex-direction:column;padding:48px 16px 24px;gap:10px}
+#logBox textarea{flex:1;background:#1B1817;color:#F9F8F6;border:1px solid #555;border-radius:8px;font:12px/1.4 monospace;padding:10px}
+#logBox button{min-height:44px;border-radius:10px;border:1px solid #888;background:#2B2725;color:#F9F8F6;font-size:15px}
+</style>
+</head>
+<body>
+<div id="stage">
+<section class="layer" id="L_emotion" style="background:radial-gradient(circle at 50% 38%, #2E2826 0%, #23201F 55%, #1B1817 100%)">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;padding-top:32px">
+<div style="padding:0 22px"><div style="font-family:'Young Serif',serif;font-size:20px;color:#E65F2B">Soulfiy</div>
+<h1 style="font-family:'Young Serif',serif;font-weight:400;font-size:34px;line-height:1.1;margin:20px 0 6px">How is your soul today?</h1></div>
+<div id="field" style="position:relative;flex-grow:1;min-height:0;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none">
+<div id="panL" style="position:absolute;left:-405px;top:0;width:1200px;height:100%;transition:transform .45s cubic-bezier(.2,.8,.2,1)"><div class="sw" id="swayL" style="position:absolute;left:0;top:0;width:1200px;height:100%;animation:sway 9s ease-in-out infinite alternate"></div></div>
+</div>
+<div style="min-height:96px;padding:4px 22px 10px;display:flex;align-items:center;box-sizing:border-box" id="cardSlot"></div>
+<div style="padding:0 22px 28px"><button data-act="wod" style="width:100%;min-height:52px;border:0;border-radius:999px;background:#E65F2B;color:#1A1614;font-size:16px;font-weight:600;cursor:pointer">Word of the Day</button></div>
+</div></section>
+<section class="layer" id="L_landing" style="background:radial-gradient(circle at 50% 38%, #2E2826 0%, #23201F 55%, #1B1817 100%)">
+<div style="padding:56px 28px 0"><div style="font-family:'Young Serif',serif;font-size:22px;color:#E65F2B">Soulfiy</div>
+<h1 style="font-family:'Young Serif',serif;font-weight:400;font-size:44px;line-height:1.06;margin:34px 0 14px">A short word for what you feel today.</h1>
+<p style="margin:0;font-size:17px;line-height:1.45;color:#CDBFB6">Tell us how you are. We will meet you with a few lines of Scripture and a gentle reflection.</p></div>
+<div style="position:absolute;left:0;right:0;top:370px;height:290px">
+<div style="position:absolute;left:24px;top:70px;width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 32% 26%, rgba(255,255,255,0.26), rgba(255,255,255,0) 46%), rgba(249,248,246,0.62);border:1px solid rgba(249,248,246,0.3);box-shadow:inset 0 0 22px rgba(249,248,246,0.10), 0 0 26px rgba(249,248,246,0.28);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:grid;place-items:center;color:#1A1614;font-weight:700;font-size:18px">Joy</div>
+<div style="position:absolute;left:130px;top:6px;width:126px;height:126px;border-radius:50%;background:radial-gradient(circle at 32% 26%, rgba(255,255,255,0.26), rgba(255,255,255,0) 46%), rgba(184,135,110,0.5);border:1px solid rgba(249,248,246,0.3);box-shadow:inset 0 0 22px rgba(249,248,246,0.10), 0 0 26px rgba(184,135,110,0.28);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:grid;place-items:center;color:#F9F8F6;font-weight:700;font-size:17px">Anxiety</div>
+<div style="position:absolute;left:246px;top:92px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 32% 26%, rgba(255,255,255,0.26), rgba(255,255,255,0) 46%), rgba(249,248,246,0.62);border:1px solid rgba(249,248,246,0.3);box-shadow:inset 0 0 22px rgba(249,248,246,0.10), 0 0 26px rgba(249,248,246,0.28);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:grid;place-items:center;color:#1A1614;font-weight:700;font-size:17px">Hope</div>
+<div style="position:absolute;left:64px;top:170px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 32% 26%, rgba(255,255,255,0.26), rgba(255,255,255,0) 46%), rgba(184,135,110,0.5);border:1px solid rgba(249,248,246,0.3);box-shadow:inset 0 0 22px rgba(249,248,246,0.10), 0 0 26px rgba(184,135,110,0.28);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:grid;place-items:center;color:#F9F8F6;font-weight:700;font-size:17px">Grief</div>
+<div style="position:absolute;left:186px;top:160px;width:116px;height:116px;border-radius:50%;background:radial-gradient(circle at 32% 26%, rgba(255,255,255,0.26), rgba(255,255,255,0) 46%), rgba(110,26,36,0.72);border:1px solid rgba(249,248,246,0.3);box-shadow:inset 0 0 22px rgba(249,248,246,0.10), 0 0 26px rgba(110,26,36,0.28);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:grid;place-items:center;color:#F9F8F6;font-weight:700;font-size:17px">Fear</div>
+<div style="position:absolute;left:286px;top:200px;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 32% 26%, rgba(255,255,255,0.26), rgba(255,255,255,0) 46%), rgba(249,248,246,0.62);border:1px solid rgba(249,248,246,0.3);box-shadow:inset 0 0 22px rgba(249,248,246,0.10), 0 0 26px rgba(249,248,246,0.28);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:grid;place-items:center;color:#1A1614;font-weight:700;font-size:15px">Peace</div>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:0 22px 34px"><button data-act="toEmotion" style="width:100%;min-height:54px;border:0;border-radius:999px;background:#E65F2B;color:#1A1614;font-size:17px;font-weight:600;cursor:pointer">Start</button>
+<p style="margin:16px 0 0;text-align:center;font-size:14px;color:#CDBFB6">Already have an account? <span data-act="signin" style="color:#F9F8F6;font-weight:600;text-decoration:underline;cursor:pointer;padding:8px 2px">Sign in</span></p></div>
+</section>
+<section class="layer" id="L_dev" style="background:radial-gradient(circle at 50% 38%, #2E2826 0%, #23201F 55%, #1B1817 100%)">
+<div class="scr" style="position:absolute;inset:0;overflow-y:auto;padding:52px 22px 150px;box-sizing:border-box">
+<div style="display:flex;align-items:center;justify-content:space-between"><button style="width:44px;height:44px;margin-left:-12px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer" aria-label="Back" data-act="toEmotion"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#CDBFB6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<span style="padding:7px 14px;border-radius:999px;background:rgba(184,135,110,0.5);border:1px solid rgba(249,248,246,0.3);font-size:14px;font-weight:700" id="devTag">Anxiety</span><span style="width:44px"></span></div>
+<p style="margin:26px 0 8px;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#E65F2B;font-weight:600">Philippians 4:6-7</p>
+<p style="margin:0;font-family:'Young Serif',serif;font-size:24px;line-height:1.35">In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God. And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus.</p>
+<p style="margin:8px 0 0;font-size:12px;color:#CDBFB6">World English Bible</p>
+<div style="margin:26px 0 0;padding:16px 18px;border-radius:16px;background:rgba(249,248,246,0.07);border-left:4px solid #E65F2B"><p style="margin:0 0 4px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#CDBFB6;font-weight:600">Core truth</p><p style="margin:0;font-size:17px;line-height:1.4;font-weight:600">You do not have to carry tomorrow. God is near, and He invites you to hand Him what weighs on you.</p></div>
+<p style="margin:24px 0 0;font-size:16px;line-height:1.65;color:#E8DED7">Anxiety tends to live in the future, rehearsing what could go wrong. Paul does not tell the Philippians to feel nothing. He gives them somewhere to put it: bring it to God, with thanks, and say it out loud. Notice the promise is not that every problem disappears. It is that peace stands guard over your heart and your mind, like a sentry at the door. Today you are not asked to fix everything. You are asked to name what is on your chest, hand it over, and let the peace that does not make sense to you settle in the space it leaves.</p>
+<div style="margin:24px 0 0;padding:16px 18px;border-radius:16px;border:1.5px solid rgba(230,95,43,0.7);background:rgba(230,95,43,0.08)"><p style="margin:0 0 4px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#E65F2B;font-weight:600">Try this today</p><p style="margin:0;font-size:16px;line-height:1.5">Write down the one worry that keeps returning. Pray it aloud, once, and add one thing you are thankful for.</p></div>
+<p style="margin:20px 0 0;text-align:center;font-size:12px;color:#CDBFB6">Placeholder text. Final devotionals are written and theology-vetted.</p>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:44px 22px 30px;background:linear-gradient(to top,#1B1817 55%,rgba(27,24,23,0))"><button data-act="markRead" style="width:100%;min-height:54px;border:0;border-radius:999px;background:#E65F2B;color:#1A1614;font-size:17px;font-weight:600;cursor:pointer">Mark as read</button></div>
+</section>
+<section class="layer" id="L_wotd" style="background:radial-gradient(circle at 50% 38%, #2E2826 0%, #23201F 55%, #1B1817 100%)">
+<div class="scr" style="position:absolute;inset:0;overflow-y:auto;padding:52px 22px 150px;box-sizing:border-box">
+<div style="display:flex;align-items:center;justify-content:space-between"><button style="width:44px;height:44px;margin-left:-12px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer" aria-label="Back" data-act="toEmotion"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#CDBFB6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<span style="padding:7px 14px;border-radius:999px;background:rgba(230,95,43,0.94);color:#1A1614;font-size:14px;font-weight:700">Word of the Day</span><span style="width:44px"></span></div>
+<p style="margin:16px 0 0;text-align:center;font-size:13px;color:#CDBFB6">Thursday 5 November</p>
+<p style="margin:22px 0 8px;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;color:#E65F2B">Lamentations 3:22-23</p>
+<p style="margin:0;font-family:'Young Serif',serif;font-size:24px;line-height:1.35">It is because of Yahweh's loving kindnesses that we are not consumed, because his compassion doesn't fail. They are new every morning. Great is your faithfulness.</p>
+<p style="margin:8px 0 0;font-size:12px;color:#CDBFB6">World English Bible</p>
+<div style="margin:26px 0 0;padding:16px 18px;border-radius:16px;background:rgba(249,248,246,0.07);border-left:4px solid #E65F2B"><p style="margin:0 0 4px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;color:#CDBFB6">Core truth</p><p style="margin:0;font-size:17px;line-height:1.4;font-weight:600">Whatever yesterday held, today comes with fresh mercy.</p></div>
+<p style="margin:24px 0 0;font-size:16px;line-height:1.65;color:#E8DED7">These words were written in the ruins of Jerusalem, by a man who had every reason to despair. In the middle of loss he stops and remembers what has not changed. God's kindness has not run out. It does not need to be earned back each morning. It simply arrives, like daylight, whether or not you feel ready for it. Start today from mercy rather than from your to-do list, and let that set the pace of the hours ahead.</p>
+<div style="margin:24px 0 0;padding:16px 18px;border-radius:16px;border:1.5px solid rgba(230,95,43,0.7);background:rgba(230,95,43,0.08)"><p style="margin:0 0 4px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;color:#E65F2B">Try this today</p><p style="margin:0;font-size:16px;line-height:1.5">Before you pick up your phone tomorrow morning, say thank you for one thing that is new.</p></div>
+<p style="margin:20px 0 0;text-align:center;font-size:12px;color:#CDBFB6">Placeholder text. Final devotionals are written and theology-vetted.</p></div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:44px 22px 30px;background:linear-gradient(to top,#1B1817 55%,rgba(27,24,23,0))"><button data-act="markRead" style="width:100%;min-height:54px;border-radius:999px;background:#E65F2B;color:#1A1614;border:0;font-size:16px;font-weight:600;cursor:pointer">Mark as read</button></div>
+</section>
+<section class="layer" id="L_save" style="background:radial-gradient(circle at 50% 38%, #2E2826 0%, #23201F 55%, #1B1817 100%)">
+<div style="padding:72px 26px 0"><div style="width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 32% 26%, rgba(255,255,255,0.3), rgba(255,255,255,0) 46%), rgba(230,95,43,0.94);box-shadow:0 0 40px rgba(230,95,43,0.55);display:grid;place-items:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1A1614" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h1 style="font-family:'Young Serif',serif;font-weight:400;font-size:36px;line-height:1.1;margin:28px 0 12px">Keep your journey</h1>
+<p style="margin:0;font-size:17px;line-height:1.5;color:#CDBFB6">Save today and watch your days fill in. Your place is kept on any device.</p></div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:0 22px 34px">
+<button data-act="signup" style="width:100%;min-height:54px;border:0;border-radius:999px;background:#F9F8F6;color:#1A1614;font-size:16px;font-weight:600;cursor:pointer">Continue with Google</button>
+<button data-act="signup" style="width:100%;min-height:54px;margin-top:12px;border:1.5px solid rgba(249,248,246,0.6);border-radius:999px;background:transparent;color:#F9F8F6;font-size:16px;font-weight:600;cursor:pointer">Continue with email</button>
+<button data-act="toEmotion" style="width:100%;min-height:48px;margin-top:8px;border:0;background:transparent;color:#CDBFB6;font-size:15px;cursor:pointer">Not now</button></div>
+</section>
+<section class="layer" id="L_consent" style="background:radial-gradient(circle at 50% 38%, #2E2826 0%, #23201F 55%, #1B1817 100%)">
+<div style="padding:72px 26px 0"><div style="width:56px;height:56px;border-radius:50%;background:rgba(249,248,246,0.08);border:1px solid rgba(249,248,246,0.3);display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E65F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
+<h1 style="font-family:'Young Serif',serif;font-weight:400;font-size:34px;line-height:1.12;margin:26px 0 14px">Kept private, only for you</h1>
+<p style="margin:0;font-size:18px;line-height:1.5">Your prayer notes and journal may reveal your faith. We store them privately so only you can see them.</p>
+<p style="margin:16px 0 0;font-size:15px;line-height:1.5;color:#CDBFB6">You can download or delete them at any time in Settings.</p></div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:0 22px 34px"><button data-act="toReminder" style="width:100%;min-height:54px;border:0;border-radius:999px;background:#E65F2B;color:#1A1614;font-size:17px;font-weight:600;cursor:pointer">Agree</button>
+<button data-act="toReminder" style="width:100%;min-height:48px;margin-top:8px;border:0;background:transparent;color:#CDBFB6;font-size:15px;cursor:pointer">Not now</button>
+<p style="margin:2px 0 0;text-align:center;font-size:12px;color:#CDBFB6">Without this, prayer notes and journal stay off. Devotionals still work.</p></div>
+</section>
+<section class="layer" id="L_reminder" style="background:radial-gradient(circle at 50% 38%, #2E2826 0%, #23201F 55%, #1B1817 100%)">
+<div style="padding:56px 26px 0">
+<h1 style="font-family:'Young Serif',serif;font-weight:400;font-size:32px;line-height:1.12;margin:0 0 10px">A gentle nudge each day</h1>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#CDBFB6">Pick a time and we will remind you to check in.</p>
+<div id="timeChips" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px"></div>
+<div style="margin-top:30px;padding:18px;border-radius:18px;background:rgba(249,248,246,0.07);border:1px solid rgba(249,248,246,0.18)">
+<p style="margin:0 0 10px;font-size:16px;font-weight:600">Add Soulfiy to your Home Screen</p>
+<p style="margin:0;font-size:15px;line-height:1.55;color:#E8DED7;display:flex;align-items:center;gap:8px;flex-wrap:wrap">1. Tap <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F9F8F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M6 12v7h12v-7"/></svg> Share in your browser.</p>
+<p style="margin:6px 0 0;font-size:15px;line-height:1.55;color:#E8DED7">2. Choose Add to Home Screen.</p>
+<p style="margin:12px 0 0;font-size:13px;line-height:1.45;color:#CDBFB6">On iPhone, reminders only work once Soulfiy is on your Home Screen.</p></div></div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:0 22px 34px"><button data-act="firstConfirm" style="width:100%;min-height:54px;border:0;border-radius:999px;background:#E65F2B;color:#1A1614;font-size:17px;font-weight:600;cursor:pointer">Set reminder</button>
+<button data-act="firstConfirm" style="width:100%;min-height:48px;margin-top:8px;border:0;background:transparent;color:#CDBFB6;font-size:15px;cursor:pointer">Skip for now</button></div>
+</section>
+<section class="layer" id="L_confirm1" style="background:radial-gradient(circle at 50% 38%, #2E2826 0%, #23201F 55%, #1B1817 100%)">
+<div style="padding:84px 26px 0;text-align:center">
+<p style="margin:0;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#CDBFB6;font-weight:600">Day</p>
+<div style="font-family:'Young Serif',serif;font-size:96px;line-height:1;color:#E65F2B;margin:4px 0 12px">1</div>
+<h1 style="font-family:'Young Serif',serif;font-weight:400;font-size:30px;line-height:1.15;margin:0 0 10px">Your first day is on the map</h1>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#CDBFB6">Come back tomorrow and watch it grow.</p></div>
+<div style="margin:36px 40px 0;display:grid;grid-template-columns:repeat(7,1fr);gap:8px"><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:#E65F2B;box-shadow:0 0 18px rgba(230,95,43,0.7)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:6px;background:rgba(249,248,246,0.08)"></div></div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:0 22px 34px"><button data-act="toEmotion" style="width:100%;min-height:54px;border:0;border-radius:999px;background:#E65F2B;color:#1A1614;font-size:17px;font-weight:600;cursor:pointer">Back to how I feel</button></div>
+</section>
+<section class="layer" id="L_prayer" style="background:radial-gradient(circle at 50% 38%, #2E2826 0%, #23201F 55%, #1B1817 100%)">
+<div style="position:absolute;inset:0;padding:52px 22px 0;opacity:0.28"><p style="margin:26px 0 8px;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;color:#E65F2B">Philippians 4:6-7</p><p style="margin:0;font-family:'Young Serif',serif;font-size:24px;line-height:1.35">In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God.</p></div>
+<div style="position:absolute;inset:0;background:rgba(10,8,8,0.55)"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:10px 22px 26px;border-radius:26px 26px 0 0;background:#2B2725;border-top:1px solid rgba(249,248,246,0.14);box-shadow:0 -20px 60px rgba(0,0,0,0.5)">
+<div style="width:40px;height:4px;border-radius:2px;background:rgba(249,248,246,0.3);margin:0 auto 18px"></div>
+<h1 style="font-family:'Young Serif',serif;font-weight:400;font-size:28px;margin:0;text-align:center">Bring it to Him</h1>
+<p style="margin:6px 0 16px;text-align:center;font-size:14px;color:#CDBFB6">A moment to respond. Optional.</p>
+<div style="padding:10px 14px;border-radius:12px;background:rgba(184,135,110,0.22);border-left:4px solid #B8876E;font-size:14px;margin-bottom:16px">Anxiety · Philippians 4:6-7</div>
+<p style="margin:0 0 10px;font-size:16px;font-weight:600">What are you bringing to Him?</p>
+<div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+<div style="margin-top:16px;padding:12px 14px;border-radius:14px;background:rgba(249,248,246,0.06);border:1px solid rgba(249,248,246,0.18);min-height:72px"><p style="margin:0;font-size:16px;line-height:1.5"><span style="font-family:'Young Serif',serif;color:#E65F2B">Lord, today…</span> <span style="color:#8F837C">Tell Him what is on your mind</span></p></div>
+<p style="margin:12px 0 14px;text-align:center;font-size:12px;color:#CDBFB6;display:flex;align-items:center;justify-content:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#E65F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Only you can see this.</p>
+<button data-act="amen" style="width:100%;min-height:54px;border-radius:999px;background:#E65F2B;color:#1A1614;border:0;font-size:16px;font-weight:600;cursor:pointer">Amen</button><button data-act="skipPrayer" style="width:100%;min-height:48px;margin-top:6px;border:0;background:transparent;color:#CDBFB6;font-size:15px;cursor:pointer">Not today</button></div>
+</section>
+<section class="layer" id="L_safe" style="background:radial-gradient(circle at 50% 38%, #2E2826 0%, #23201F 55%, #1B1817 100%)">
+<div style="position:absolute;left:50%;top:150px;width:220px;height:220px;margin-left:-110px;border-radius:50%;background:radial-gradient(circle, rgba(230,95,43,0.35), rgba(230,95,43,0) 70%)"></div>
+<div style="position:relative;padding:150px 28px 0;text-align:center"><h1 style="font-family:'Young Serif',serif;font-weight:400;font-size:34px;line-height:1.12;margin:0 0 14px">You are not carrying this alone</h1>
+<p style="margin:0;font-size:18px;line-height:1.5;color:#E8DED7">God sees you, and so do people who can help right now.</p></div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:0 22px 34px"><button style="width:100%;min-height:54px;border-radius:999px;background:#F9F8F6;color:#1A1614;border:0;font-size:16px;font-weight:600;cursor:pointer">Call Samaritans 116 123</button><div style="height:12px"></div><button style="width:100%;min-height:54px;border-radius:999px;background:transparent;color:#F9F8F6;border:1.5px solid rgba(249,248,246,0.6);font-size:16px;font-weight:600;cursor:pointer">Text SHOUT to 85258</button><button data-act="confirm2" style="width:100%;min-height:48px;margin-top:6px;border:0;background:transparent;color:#CDBFB6;font-size:15px;cursor:pointer">Continue</button><p style="margin:4px 0 0;text-align:center;font-size:11px;color:#8F837C">Placeholder helplines for the UK. Verify before launch.</p></div>
+</section>
+<section class="layer" id="L_confirm2" style="background:radial-gradient(circle at 50% 38%, #2E2826 0%, #23201F 55%, #1B1817 100%)">
+<div style="padding:96px 26px 0;text-align:center"><p style="margin:0;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;color:#CDBFB6">Day</p>
+<div style="font-family:'Young Serif',serif;font-size:96px;line-height:1;color:#E65F2B;margin:4px 0 12px">4</div>
+<h1 style="font-family:'Young Serif',serif;font-weight:400;font-size:30px;line-height:1.15;margin:0 0 10px"><span id="c2t">Your prayer is with Him</span></h1>
+<p style="margin:0;font-size:16px;color:#CDBFB6">Four days in a row.</p>
+<div style="margin:36px 0 0;display:flex;justify-content:space-between;padding:0 6px"><div style="text-align:center"><div style="width:34px;height:34px;border-radius:50%;background:#E65F2B;box-shadow:0 0 18px rgba(230,95,43,0.6)"></div><div style="margin-top:6px;font-size:12px;color:#CDBFB6">M</div></div><div style="text-align:center"><div style="width:34px;height:34px;border-radius:50%;background:#E65F2B;box-shadow:0 0 18px rgba(230,95,43,0.6)"></div><div style="margin-top:6px;font-size:12px;color:#CDBFB6">T</div></div><div style="text-align:center"><div style="width:34px;height:34px;border-radius:50%;background:#E65F2B;box-shadow:0 0 18px rgba(230,95,43,0.6)"></div><div style="margin-top:6px;font-size:12px;color:#CDBFB6">W</div></div><div style="text-align:center"><div style="width:34px;height:34px;border-radius:50%;background:#E65F2B;box-shadow:0 0 18px rgba(230,95,43,0.6)"></div><div style="margin-top:6px;font-size:12px;color:#CDBFB6">T</div></div><div style="text-align:center"><div style="width:34px;height:34px;border-radius:50%;background:rgba(249,248,246,0.08)"></div><div style="margin-top:6px;font-size:12px;color:#CDBFB6">F</div></div><div style="text-align:center"><div style="width:34px;height:34px;border-radius:50%;background:rgba(249,248,246,0.08)"></div><div style="margin-top:6px;font-size:12px;color:#CDBFB6">S</div></div><div style="text-align:center"><div style="width:34px;height:34px;border-radius:50%;background:rgba(249,248,246,0.08)"></div><div style="margin-top:6px;font-size:12px;color:#CDBFB6">S</div></div></div></div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:0 22px 34px"><button data-act="toEmotion" style="width:100%;min-height:54px;border-radius:999px;background:#E65F2B;color:#1A1614;border:0;font-size:16px;font-weight:600;cursor:pointer">Another feeling</button><button data-act="profile" style="width:100%;min-height:48px;margin-top:6px;border:0;background:transparent;color:#CDBFB6;font-size:15px;cursor:pointer">See my days</button></div>
+</section>
+<section class="layer" id="L_profile" style="background:radial-gradient(circle at 50% 38%, #2E2826 0%, #23201F 55%, #1B1817 100%)">
+<div class="scr" style="position:absolute;inset:0 0 78px 0;overflow-y:auto;padding:56px 22px 20px;box-sizing:border-box">
+<h1 style="font-family:'Young Serif',serif;font-weight:400;font-size:32px;margin:0 0 18px">Your days</h1>
+<div style="padding:18px;border-radius:18px;background:rgba(230,95,43,0.12);border:1.5px solid rgba(230,95,43,0.55);display:flex;align-items:center;gap:16px"><div style="font-family:'Young Serif',serif;font-size:56px;line-height:1;color:#E65F2B">4</div><div><div style="font-size:17px;font-weight:600">day streak</div><div style="font-size:14px;color:#CDBFB6;margin-top:2px">Last check-in: today</div></div></div>
+<p style="margin:26px 0 10px;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;color:#CDBFB6">Last 90 days</p>
+<div style="display:grid;grid-template-columns:repeat(13,1fr);grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px"><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:#E65F2B"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:#E65F2B"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:#E65F2B"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:#E65F2B"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:#E65F2B"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:#E65F2B"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:#E65F2B"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:#E65F2B"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:#E65F2B"></div><div style="aspect-ratio:1;border-radius:4px;background:#E65F2B"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:#E65F2B"></div><div style="aspect-ratio:1;border-radius:4px;background:#E65F2B"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(230,95,43,0.5)"></div><div style="aspect-ratio:1;border-radius:4px;background:#E65F2B"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div><div style="aspect-ratio:1;border-radius:4px;background:rgba(249,248,246,0.08)"></div></div>
+<div style="margin-top:10px;display:flex;align-items:center;gap:14px;font-size:12px;color:#CDBFB6"><span style="display:flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:3px;background:rgba(249,248,246,0.08);display:inline-block"></i>None</span><span style="display:flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:3px;background:rgba(230,95,43,0.5);display:inline-block"></i>1-2</span><span style="display:flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:3px;background:#E65F2B;display:inline-block"></i>3+</span></div>
+<p style="margin:26px 0 4px;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;color:#CDBFB6">Recent</p>
+<div style="display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(249,248,246,0.1)"><div><div style="font-size:16px;font-weight:600">Anxiety</div><div style="font-size:13px;color:#CDBFB6;margin-top:2px">Today</div></div><span style="padding:3px 9px;border-radius:999px;background:rgba(230,95,43,0.18);color:#F3A27D;font-size:12px;font-weight:600">Prayer</span></div><div style="display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(249,248,246,0.1)"><div><div style="font-size:16px;font-weight:600">Hope</div><div style="font-size:13px;color:#CDBFB6;margin-top:2px">Yesterday</div></div></div><div style="display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(249,248,246,0.1)"><div><div style="font-size:16px;font-weight:600">Gratitude</div><div style="font-size:13px;color:#CDBFB6;margin-top:2px">Tuesday 3 November</div></div><span style="padding:3px 9px;border-radius:999px;background:rgba(230,95,43,0.18);color:#F3A27D;font-size:12px;font-weight:600">Prayer</span></div><div style="display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(249,248,246,0.1)"><div><div style="font-size:16px;font-weight:600">Weary</div><div style="font-size:13px;color:#CDBFB6;margin-top:2px">Monday 2 November</div></div></div><div style="display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(249,248,246,0.1)"><div><div style="font-size:16px;font-weight:600">Peace</div><div style="font-size:13px;color:#CDBFB6;margin-top:2px">Sunday 1 November</div></div></div><p style="margin:20px 0 0;text-align:center;font-size:14px;color:#CDBFB6">Small steps count. Come back when you are ready.</p></div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:78px;display:flex;padding:10px 8px 0;box-sizing:border-box;background:rgba(27,24,23,0.96);border-top:1px solid rgba(249,248,246,0.12)"><div data-act="toEmotion" style="flex:1;text-align:center;color:#CDBFB6;cursor:pointer"><div style="display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></svg></div><div style="font-size:11px;margin-top:3px;font-weight:600">Home</div></div><div style="flex:1;text-align:center;color:#CDBFB6"><div style="display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h11a1 1 0 011 1v15H7a1 1 0 01-1-1z"/><path d="M6 17h12"/></svg></div><div style="font-size:11px;margin-top:3px;font-weight:600">Journal</div></div><div style="flex:1;text-align:center;color:#E65F2B"><div style="display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg></div><div style="font-size:11px;margin-top:3px;font-weight:600">Profile</div></div><div style="flex:1;text-align:center;color:#CDBFB6"><div style="display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></div><div style="font-size:11px;margin-top:3px;font-weight:600">Settings</div></div></div>
+</section>
+
+<div class="hs" id="hsReset" style="left:0"></div>
+<div class="hs" id="hsLog" style="right:0"></div>
+<div id="logBox"><div style="font-size:14px;color:#CDBFB6">Facilitator log. Triple-tap top-left of any screen to reset. Triple-tap top-right to open this.</div><textarea id="logText" readonly></textarea><div style="display:flex;gap:8px"><button id="logCopy" style="flex:1">Select all</button><button id="logClear" style="flex:1">Clear</button><button id="logClose" style="flex:1">Close</button></div></div>
+</div>
+<script>
+
+const RANGE = 400;
+const defs = {
+Peace: 'Calm settling over you, even when things around you are not still.',
+Weary: 'Tired in body and spirit, running on empty.',
+Doubt: 'Unsure whether to trust, believe, or keep going.',
+Disappointment: 'Hurt that something you hoped for did not happen.',
+Joy: 'Gladness that rises up and wants to be shared.',
+Gratitude: 'Thankfulness for what you have been given, big or small.',
+Hope: 'Expecting good ahead, even before you can see it.',
+Awe: 'Wonder at something far greater than you.',
+Yearning: 'A deep longing for something or someone you cannot yet reach.',
+Anxiety: 'A restless worry about what might happen.',
+Fear: 'Feeling unsafe or threatened, and wanting protection.',
+Sadness: 'A heavy heart, with or without a clear reason.',
+Grief: 'Deep sorrow after a loss.',
+Loneliness: 'Feeling unseen, or far from anyone close.',
+Despair: 'Feeling that nothing will get better and you have run out of hope.',
+Anger: 'Hot hurt at something that feels wrong or unfair.',
+Frustration: 'Blocked and worn down when things will not move.',
+Betrayal: 'Hurt by someone you trusted who let you down.',
+Guilt: 'Knowing you did wrong and carrying the weight of it.',
+Shame: 'Feeling you are somehow not enough.',
+Apathy: 'Not caring, with no energy or interest to try.',
+Emptiness: 'A hollow ache, as if something at the centre is missing.',
+Overwhelmed: 'Too much at once, with no place to start.',
+Confusion: 'Not sure what is true, or which way to go.',
+'Need Guidance': 'Wanting direction and a clear next step.',
+FOMO: 'Fear that others have more, and you are being left behind.',
+Inadequacy: 'Feeling you fall short or cannot measure up.',
+'Eco-Anxiety': 'Worry about the state of the world we were given.'
+};
+const ellPts = (rx, ry, n, off) => {
+const N = 1440, ps = [0]; let prev = [0, -ry];
+for (let s = 1; s <= N; s++) { const th = -Math.PI / 2 + (s / N) * 2 * Math.PI; const p = [rx * Math.cos(th), ry * Math.sin(th)]; ps.push(ps[s - 1] + Math.hypot(p[0] - prev[0], p[1] - prev[1])); prev = p; }
+const tot = ps[N]; const out = []; let j = 0;
+for (let k = 0; k < n; k++) { const tg = ((k + off) / n) * tot; while (j < N && ps[j] < tg) j++; const th = -Math.PI / 2 + (j / N) * 2 * Math.PI; out.push({ x: rx * Math.cos(th), y: ry * Math.sin(th) }); }
+return out;
+};
+const rings = [
+{ names: ['Joy'], center: true },
+{ names: ['Peace','Doubt','Weary','Disappointment'], rx: 190, ry: 75, off: 0.5 },
+{ names: ['Anxiety','Hope','Anger','Gratitude','Grief','Overwhelmed','Fear','Awe','Sadness'], rx: 340, ry: 125, off: 0 },
+{ names: ['Frustration','Yearning','Eco-Anxiety','Loneliness','Need Guidance','Shame','Confusion','Despair','Emptiness','Guilt','Inadequacy','Betrayal','FOMO','Apathy'], rx: 480, ry: 168, off: 0.5 }
+];
+rings.forEach((r) => { if (!r.center) r.pts = ellPts(r.rx, r.ry, r.names.length, r.off); });
+const lay = {}; const items = [];
+rings.forEach((r) => { r.names.forEach((n, k) => {
+const L0 = Math.max.apply(null, n.split(' ').map((w) => w.length));
+const d0 = r.center ? 136 : Math.max(112, Math.min(146, Math.round(L0 * 10.5 + 10)));
+const p0 = r.center ? { x: 0, y: 0 } : r.pts[k];
+const it = { n: n, d: d0, x: p0.x, y: p0.y, sx: p0.x, sy: p0.y, fix: !!r.center };
+items.push(it); lay[n] = it; }); });
+for (let iter = 0; iter < 400; iter++) {
+for (let a = 0; a < items.length; a++) for (let b = a + 1; b < items.length; b++) {
+const A = items[a], B = items[b]; let dx = B.x - A.x, dy = B.y - A.y; let dist = Math.hypot(dx, dy) || 0.01;
+const min = 0.86 * (A.d + B.d) / 2;
+if (dist < min) { const push = (min - dist) / 2; dx /= dist; dy /= dist;
+const wa = A.fix ? 0 : 1, wb = B.fix ? 0 : 1, tw = (wa + wb) || 1;
+A.x -= dx * push * 2 * wa / tw; A.y -= dy * push * 2 * wa / tw; B.x += dx * push * 2 * wb / tw; B.y += dy * push * 2 * wb / tw; }
+}
+items.forEach((it) => { if (it.fix) return; it.x += (it.sx - it.x) * 0.012; it.y += (it.sy - it.y) * 0.012;
+const my = 238 - it.d / 2 - 6; it.y = Math.max(-my, Math.min(my, it.y)); it.x = Math.max(-500, Math.min(500, it.x)); });
+}
+const tone = { Joy:'w', Gratitude:'w', Hope:'w', Awe:'w', Yearning:'w', Peace:'w', Anxiety:'c', Sadness:'c', Grief:'c', Loneliness:'c', Despair:'c', Doubt:'c', Disappointment:'c', Anger:'b', Frustration:'b', Fear:'b', Shame:'b', Guilt:'b', Betrayal:'b', Apathy:'n', Emptiness:'n', Overwhelmed:'n', Confusion:'n', 'Need Guidance':'n', FOMO:'n', Inadequacy:'n', 'Eco-Anxiety':'n', Weary:'n' };
+const tones = {
+w: { rgb: '249,248,246', a: 0.62, fg: '#1A1614', qa: 0.96, qfg: '#1A1614' },
+c: { rgb: '184,135,110', a: 0.5, fg: '#F9F8F6', qa: 0.95, qfg: '#1A1614' },
+b: { rgb: '110,26,36', a: 0.72, fg: '#F9F8F6', qa: 0.95, qfg: '#F9F8F6' },
+n: { rgb: '120,92,82', a: 0.55, fg: '#F9F8F6', qa: 0.95, qfg: '#F9F8F6' }
+};
+
+const hi = 'radial-gradient(circle at 32% 26%, rgba(255,255,255,0.26), rgba(255,255,255,0) 46%), ';
+const S = { screen: 'landing', signedIn: false, picked: null, devTitle: '', chip: null, saved: false, time: 'Morning 7:30', pan: 0, moved: false };
+const $ = (id) => document.getElementById(id);
+const t0 = Date.now(); let LOG = [];
+try { LOG = JSON.parse(localStorage.getItem('soulfiy_log') || '[]'); } catch (e) {}
+function log(ev) { LOG.push(((Date.now() - t0) / 1000).toFixed(1) + 's  ' + ev); try { localStorage.setItem('soulfiy_log', JSON.stringify(LOG.slice(-400))); } catch (e) {} }
+function go(s) {
+  S.screen = s;
+  document.querySelectorAll('.layer').forEach((el) => { el.style.display = el.id === 'L_' + s ? 'block' : 'none'; });
+  const sc = document.querySelector('#L_' + s + ' .scr'); if (sc) sc.scrollTop = 0;
+  log('screen: ' + s);
+}
+function openDev(title) {
+  S.devTitle = title; S.chip = null;
+  if (title === 'Word of the Day') { go('wotd'); } else { $('devTag').textContent = title; go('dev'); }
+  renderChips();
+}
+function renderCard() {
+  const slot = $('cardSlot');
+  if (!S.picked) { slot.innerHTML = '<p style="margin:0;width:100%;text-align:center;font-size:15px;line-height:1.4;color:#CDBFB6">Tap what you feel. A short word will meet you there.</p>'; return; }
+  const t = tones[tone[S.picked]];
+  slot.innerHTML = '<button id="cardBtn" style="width:100%;min-height:80px;display:flex;align-items:center;gap:14px;text-align:left;padding:12px 14px 12px 18px;box-sizing:border-box;border-radius:22px;background:rgba(' + t.rgb + ',' + t.a + ');color:' + t.fg + ';border:1.5px solid rgba(255,214,190,0.85);box-shadow:0 0 28px rgba(230,95,43,0.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer"><span style="flex-grow:1;display:block"><span style="display:block;font-family:\'Young Serif\',serif;font-size:20px;line-height:1.15">' + S.picked + '</span><span style="display:block;font-size:14px;line-height:1.35;margin-top:3px;font-weight:500">' + defs[S.picked] + '</span></span><span aria-hidden="true" style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#E65F2B;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1614" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>';
+  $('cardBtn').onclick = () => { log('open via card: ' + S.picked); openDev(S.picked); };
+}
+const bEls = {};
+function styleBubbles() {
+  Object.keys(bEls).forEach((n) => {
+    const sel = n === S.picked, t = tones[tone[n]], el = bEls[n];
+    el.wrap.style.zIndex = sel ? 5 : 1;
+    const b = el.btn;
+    b.style.transform = 'scale(' + (sel ? 1.3 : 1) + ')';
+    b.style.background = hi + (sel ? 'rgba(230,95,43,0.94)' : 'rgba(' + t.rgb + ',' + t.a + ')');
+    b.style.color = sel ? '#1A1614' : t.fg;
+    b.style.border = sel ? '1.5px solid rgba(255,214,190,0.9)' : '1px solid rgba(249,248,246,0.3)';
+    b.style.boxShadow = sel ? 'inset 0 0 18px rgba(255,255,255,0.25), 0 0 0 3px rgba(230,95,43,0.3), 0 0 40px rgba(230,95,43,0.7)' : 'inset 0 0 22px rgba(249,248,246,0.10), 0 0 26px rgba(' + t.rgb + ',0.28)';
+  });
+}
+function buildBubbles() {
+  let i = 0;
+  rings.forEach((ring) => ring.names.forEach((n) => {
+    const p = lay[n], d = p.d;
+    const Ln = Math.max.apply(null, n.split(' ').map((w) => w.length));
+    const fit = Math.floor(d * 0.78 / (Ln * 0.6) * 10) / 10;
+    const fs = Math.max(12, Math.min(ring.center ? 20 : 18, fit));
+    const wrap = document.createElement('div'); wrap.className = 'fl';
+    wrap.style.cssText = 'position:absolute;left:' + Math.round(600 + p.x - d / 2) + 'px;top:' + Math.round(240 + p.y - d / 2) + 'px;width:' + d + 'px;height:' + d + 'px;animation:' + (i % 2 ? 'floatA ' : 'floatB ') + (5.5 + (i % 5) * 0.8) + 's ease-in-out ' + (-(i * 0.9)) + 's infinite';
+    const btn = document.createElement('button');
+    btn.style.cssText = "position:relative;width:100%;height:100%;border-radius:50%;padding:0;cursor:pointer;display:grid;place-items:center;text-align:center;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);transition:transform .35s cubic-bezier(.3,1.4,.5,1),box-shadow .3s,background .3s;font-family:'Instrument Sans',sans-serif;font-weight:700;font-size:" + fs + 'px';
+    btn.innerHTML = '<span aria-hidden="true" style="position:absolute;inset:7px;border-radius:50%;border:2px solid transparent;border-top-color:rgba(255,255,255,0.4);border-left-color:rgba(255,255,255,0.16);transform:rotate(-18deg);pointer-events:none"></span><span style="position:relative;white-space:pre;text-align:center;line-height:1.05">' + n.replace(' ', '\n') + '</span>';
+    btn.onclick = () => {
+      if (S.moved) return;
+      if (S.picked === n) { log('open via second tap: ' + n); openDev(n); }
+      else { S.picked = n; log('select: ' + n); renderCard(); styleBubbles(); }
+    };
+    wrap.appendChild(btn); $('swayL').appendChild(wrap); bEls[n] = { wrap: wrap, btn: btn }; i++;
+  }));
+  styleBubbles(); renderCard();
+}
+function setPan(v, anim) { S.pan = Math.max(-RANGE, Math.min(RANGE, v)); $('panL').style.transition = anim ? 'transform .45s cubic-bezier(.2,.8,.2,1)' : 'none'; $('panL').style.transform = 'translateX(' + S.pan + 'px)'; }
+function setupPan() {
+  const f = $('field'); let down = false, sx = 0, sp = 0;
+  f.addEventListener('pointerdown', (e) => { down = true; sx = e.clientX; sp = S.pan; S.moved = false; });
+  f.addEventListener('pointermove', (e) => {
+    if (!down) return;
+    const dx = (e.clientX - sx) / STAGE_SCALE;
+    if (!S.moved && Math.abs(dx) > 6) { S.moved = true; $('swayL').style.animationPlayState = 'paused'; try { f.setPointerCapture(e.pointerId); } catch (x) {} }
+    if (S.moved) setPan(sp + dx, false);
+  });
+  const up = () => { if (!down) return; down = false; $('swayL').style.animationPlayState = 'running'; if (S.moved) log('pan to ' + Math.round(S.pan)); setTimeout(() => { S.moved = false; }, 0); };
+  f.addEventListener('pointerup', up); f.addEventListener('pointercancel', up);
+  f.addEventListener('click', (e) => { if (S.moved) return; if (e.target.closest && e.target.closest('button')) return; if (S.picked) { S.picked = null; renderCard(); styleBubbles(); } });
+}
+const TIMES = ['Morning 7:30', 'Lunch 12:30', 'Evening 8:00', 'Pick a time'];
+function renderTimes() {
+  $('timeChips').innerHTML = '';
+  TIMES.forEach((l) => { const on = l === S.time; const b = document.createElement('button'); b.textContent = l;
+    b.style.cssText = 'min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid ' + (on ? '#E65F2B' : 'rgba(249,248,246,0.5)') + ';background:' + (on ? '#E65F2B' : 'transparent') + ';color:' + (on ? '#1A1614' : '#F9F8F6') + ';font-size:16px;font-weight:600;cursor:pointer';
+    b.onclick = () => { S.time = l; log('reminder time: ' + l); renderTimes(); }; $('timeChips').appendChild(b); });
+}
+const CHIPS = ['Something ahead of me', 'Someone I love', 'Money or work', 'I cannot put it into words', 'Something else'];
+function renderChips() {
+  $('chips').innerHTML = '';
+  CHIPS.forEach((l) => { const on = l === S.chip; const b = document.createElement('button'); b.textContent = l;
+    b.style.cssText = 'min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid ' + (on ? '#E65F2B' : 'rgba(249,248,246,0.2)') + ';background:' + (on ? '#E65F2B' : 'rgba(249,248,246,0.08)') + ';color:' + (on ? '#1A1614' : '#F9F8F6') + ';font-size:15px;font-weight:600;cursor:pointer';
+    b.onclick = () => { S.chip = on ? null : l; log('prayer chip: ' + (S.chip || 'none')); renderChips(); }; $('chips').appendChild(b); });
+}
+const ACT = {
+  toEmotion: () => { S.picked = null; renderCard(); styleBubbles(); go('emotion'); },
+  signin: () => { S.signedIn = true; ACT.toEmotion(); },
+  wod: () => { log('open: Word of the Day'); openDev('Word of the Day'); },
+  markRead: () => { log('mark as read'); go(S.signedIn ? 'prayer' : 'save'); },
+  signup: () => { S.signedIn = true; go('consent'); },
+  toReminder: () => go('reminder'),
+  firstConfirm: () => go('confirm1'),
+  amen: () => { const has = !!S.chip; S.saved = has; $('c2t').textContent = has ? 'Your prayer is with Him' : 'Logged for today'; go(has && S.devTitle === 'Despair' ? 'safe' : 'confirm2'); },
+  skipPrayer: () => { S.saved = false; $('c2t').textContent = 'Logged for today'; go('confirm2'); },
+  confirm2: () => go('confirm2'),
+  profile: () => go('profile')
+};
+document.addEventListener('click', (e) => { const el = e.target.closest && e.target.closest('[data-act]'); if (!el) return; const a = ACT[el.getAttribute('data-act')]; if (a) { log('tap: ' + (el.textContent || '').trim().slice(0, 30)); a(); } });
+let STAGE_SCALE = 1;
+function fit() { const w = window.innerWidth, h = window.innerHeight; STAGE_SCALE = Math.min(w / 390, h / 844); const st = $('stage'); st.style.transform = 'translate(-50%, -50%) scale(' + STAGE_SCALE + ')'; }
+window.addEventListener('resize', fit); fit();
+function hotspot(id, fn) { let n = 0, tm = null; $(id).addEventListener('click', () => { n++; clearTimeout(tm); tm = setTimeout(() => { n = 0; }, 900); if (n >= 3) { n = 0; fn(); } }); }
+hotspot('hsReset', () => { log('--- RESET ---'); S.signedIn = false; S.picked = null; S.chip = null; S.pan = 0; setPan(0, false); renderCard(); styleBubbles(); go('landing'); });
+hotspot('hsLog', () => { $('logText').value = LOG.join('\n'); $('logBox').style.display = 'flex'; });
+$('logClose').onclick = () => { $('logBox').style.display = 'none'; };
+$('logClear').onclick = () => { LOG = []; try { localStorage.removeItem('soulfiy_log'); } catch (e) {} $('logText').value = ''; };
+$('logCopy').onclick = () => { $('logText').select(); try { document.execCommand('copy'); } catch (e) {} };
+buildBubbles(); setupPan(); renderTimes(); renderChips();
+if (location.hash === '#returning') { S.signedIn = true; go('emotion'); } else { go('landing'); }
+log('--- session start' + (S.signedIn ? ' (returning)' : ' (first run)') + ' ---');
+
+</script>
+</body>
+</html>
