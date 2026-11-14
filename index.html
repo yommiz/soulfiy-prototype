@@ -23,6 +23,23 @@ button{font-family:'Instrument Sans',sans-serif;-webkit-appearance:none;appearan
 #logBox{position:absolute;inset:0;z-index:200;background:rgba(10,8,8,0.96);display:none;flex-direction:column;padding:48px 16px 24px;gap:10px}
 #logBox textarea{flex:1;background:#1B1817;color:#F9F8F6;border:1px solid #555;border-radius:8px;font:12px/1.4 monospace;padding:10px}
 #logBox button{min-height:44px;border-radius:10px;border:1px solid #888;background:#2B2725;color:#F9F8F6;font-size:15px}
+
+.lb{animation:lbDrift 7s ease-in-out infinite}.lb-b{animation-delay:-3s}
+@keyframes lbDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.lb-wrap{animation:lbDrift 7s ease-in-out infinite;animation-delay:-1s}
+.lb-main{animation:lbMain 8s ease-in-out infinite}
+.lb-card{opacity:0;animation:lbCard 8s ease-in-out infinite}
+.lb-rip{opacity:0;animation:lbRip 8s ease-out infinite}
+.lb-dot{opacity:0;animation:lbDot 8s ease-in-out infinite}
+.lb-a,.lb-b{animation:lbDrift 7s ease-in-out infinite,lbDim 8s ease-in-out infinite}
+.lb-start{animation:lbStart 8s ease-in-out infinite}
+@keyframes lbMain{0%,38%{transform:scale(1);opacity:1}42%{transform:scale(.92)}48%{transform:scale(1.1);opacity:1}56%,90%{transform:scale(1.4);opacity:0}96%,100%{transform:scale(1);opacity:1}}
+@keyframes lbCard{0%,50%{opacity:0;transform:scale(.6)}60%,84%{opacity:1;transform:scale(1)}92%,100%{opacity:0;transform:scale(1)}}
+@keyframes lbRip{0%,40%{opacity:0;transform:scale(1)}42%{opacity:.9;transform:scale(1)}54%,100%{opacity:0;transform:scale(1.9)}}
+@keyframes lbDot{0%,22%{opacity:0;transform:translate(40px,50px)}34%{opacity:1;transform:translate(0,0)}40%{opacity:1;transform:translate(0,0) scale(.85)}46%{opacity:1;transform:translate(0,0) scale(1)}52%,100%{opacity:0;transform:translate(0,0)}}
+@keyframes lbDim{0%,48%{opacity:1}58%,86%{opacity:.25}96%,100%{opacity:1}}
+@keyframes lbStart{0%,90%{box-shadow:0 0 0 0 rgba(230,95,43,0)}94%{box-shadow:0 0 0 8px rgba(230,95,43,.35)}100%{box-shadow:0 0 0 0 rgba(230,95,43,0)}}
+@media (prefers-reduced-motion: reduce){.lb,.lb-wrap,.lb-main,.lb-card,.lb-rip,.lb-dot,.lb-start{animation:none !important}.lb-dot,.lb-rip{opacity:0}}
 </style>
 </head>
 <body>
@@ -41,21 +58,14 @@ button{font-family:'Instrument Sans',sans-serif;-webkit-appearance:none;appearan
 <div id="panL" style="position:absolute;left:-405px;top:0;width:1200px;height:100%;transition:transform .45s cubic-bezier(.2,.8,.2,1)"><div class="sw" id="swayL" style="position:absolute;left:0;top:0;width:1200px;height:100%;animation:sway 9s ease-in-out infinite alternate"></div></div>
 </div>
 <div style="min-height:96px;padding:4px 22px 10px;display:flex;align-items:center;box-sizing:border-box" id="cardSlot"></div>
-<div style="padding:0 22px 28px"><button data-act="wod" style="width:100%;min-height:52px;border:0;border-radius:999px;background:#E65F2B;color:#1A1614;font-size:16px;font-weight:600;cursor:pointer">Word of the Day</button></div>
+<div style="padding:0 22px 28px"><div style="display:flex;gap:8px;align-items:center;margin:0 0 10px"><input id="feelIn" type="text" inputmode="text" autocomplete="off" placeholder="Or type what you feel..." style="flex:1;min-width:0;min-height:46px;padding:0 16px;border-radius:999px;border:1px solid rgba(249,248,246,0.3);background:rgba(249,248,246,0.08);color:#F9F8F6;font-size:16px;font-family:'Instrument Sans',sans-serif;outline:none"><button id="feelGo" style="flex:0 0 auto;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(249,248,246,0.6);background:transparent;color:#F9F8F6;font-size:15px;font-weight:600;cursor:pointer">Go</button></div><p id="feelMsg" style="display:none;margin:0 0 10px;font-size:13px;line-height:1.4;color:#CDBFB6"></p><button data-act="wod" style="width:100%;min-height:52px;border:0;border-radius:999px;background:#E65F2B;color:#1A1614;font-size:16px;font-weight:600;cursor:pointer">Word of the Day</button></div>
 </div></section>
 <section class="layer" id="L_landing" style="background:radial-gradient(circle at 50% 38%, #2E2826 0%, #23201F 55%, #1B1817 100%)">
 <div style="padding:56px 28px 0"><div style="display:flex;align-items:center;gap:12px"><svg width="37" height="52" role="img" aria-label="Soulfiy"><use href="#logo"/></svg><span style="font-family:'Young Serif',serif;font-size:24px;color:#F9F8F6">Soulfiy</span></div>
-<h1 style="font-family:'Young Serif',serif;font-weight:400;font-size:44px;line-height:1.06;margin:34px 0 14px">A short word for what you feel today.</h1>
+<h1 style="font-family:'Young Serif',serif;font-weight:400;font-size:44px;line-height:1.06;margin:34px 0 14px">Scripture for how you feel today.</h1>
 <p style="margin:0;font-size:17px;line-height:1.45;color:#CDBFB6">Tell us how you are. We will meet you with a few lines of Scripture and a gentle reflection.</p></div>
-<div style="position:absolute;left:0;right:0;top:370px;height:290px">
-<div style="position:absolute;left:24px;top:70px;width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 32% 26%, rgba(255,255,255,0.26), rgba(255,255,255,0) 46%), rgba(249,248,246,0.62);border:1px solid rgba(249,248,246,0.3);box-shadow:inset 0 0 22px rgba(249,248,246,0.10), 0 0 26px rgba(249,248,246,0.28);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:grid;place-items:center;color:#1A1614;font-weight:700;font-size:18px">Joy</div>
-<div style="position:absolute;left:130px;top:6px;width:126px;height:126px;border-radius:50%;background:radial-gradient(circle at 32% 26%, rgba(255,255,255,0.26), rgba(255,255,255,0) 46%), rgba(184,135,110,0.5);border:1px solid rgba(249,248,246,0.3);box-shadow:inset 0 0 22px rgba(249,248,246,0.10), 0 0 26px rgba(184,135,110,0.28);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:grid;place-items:center;color:#F9F8F6;font-weight:700;font-size:17px">Anxiety</div>
-<div style="position:absolute;left:246px;top:92px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 32% 26%, rgba(255,255,255,0.26), rgba(255,255,255,0) 46%), rgba(249,248,246,0.62);border:1px solid rgba(249,248,246,0.3);box-shadow:inset 0 0 22px rgba(249,248,246,0.10), 0 0 26px rgba(249,248,246,0.28);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:grid;place-items:center;color:#1A1614;font-weight:700;font-size:17px">Hope</div>
-<div style="position:absolute;left:64px;top:170px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 32% 26%, rgba(255,255,255,0.26), rgba(255,255,255,0) 46%), rgba(184,135,110,0.5);border:1px solid rgba(249,248,246,0.3);box-shadow:inset 0 0 22px rgba(249,248,246,0.10), 0 0 26px rgba(184,135,110,0.28);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:grid;place-items:center;color:#F9F8F6;font-weight:700;font-size:17px">Grief</div>
-<div style="position:absolute;left:186px;top:160px;width:116px;height:116px;border-radius:50%;background:radial-gradient(circle at 32% 26%, rgba(255,255,255,0.26), rgba(255,255,255,0) 46%), rgba(110,26,36,0.72);border:1px solid rgba(249,248,246,0.3);box-shadow:inset 0 0 22px rgba(249,248,246,0.10), 0 0 26px rgba(110,26,36,0.28);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:grid;place-items:center;color:#F9F8F6;font-weight:700;font-size:17px">Fear</div>
-<div style="position:absolute;left:286px;top:200px;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 32% 26%, rgba(255,255,255,0.26), rgba(255,255,255,0) 46%), rgba(249,248,246,0.62);border:1px solid rgba(249,248,246,0.3);box-shadow:inset 0 0 22px rgba(249,248,246,0.10), 0 0 26px rgba(249,248,246,0.28);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:grid;place-items:center;color:#1A1614;font-weight:700;font-size:15px">Peace</div>
-</div>
-<div style="position:absolute;left:0;right:0;bottom:0;padding:0 22px 34px"><button data-act="toEmotion" style="width:100%;min-height:54px;border:0;border-radius:999px;background:#E65F2B;color:#1A1614;font-size:17px;font-weight:600;cursor:pointer">Start</button>
+<div id="lbDemo" aria-hidden="true" style="position:absolute;left:0;right:0;top:360px;height:300px;pointer-events:none;overflow:hidden"><div class="lb lb-a" style="position:absolute;left:28px;top:150px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at 32% 26%, rgba(255,255,255,0.26), rgba(255,255,255,0) 46%), rgba(249,248,246,0.62);border:1px solid rgba(249,248,246,0.3);box-shadow:inset 0 0 22px rgba(249,248,246,0.10), 0 0 26px rgba(249,248,246,0.28);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:grid;place-items:center;font-weight:700;color:#1A1614;font-size:17px">Hope</div><div class="lb lb-b" style="position:absolute;left:268px;top:170px;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 32% 26%, rgba(255,255,255,0.26), rgba(255,255,255,0) 46%), rgba(249,248,246,0.62);border:1px solid rgba(249,248,246,0.3);box-shadow:inset 0 0 22px rgba(249,248,246,0.10), 0 0 26px rgba(249,248,246,0.28);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:grid;place-items:center;font-weight:700;color:#1A1614;font-size:15px">Peace</div><div class="lb-wrap" style="position:absolute;left:125px;top:60px;width:140px;height:140px"><div class="lb-rip" style="position:absolute;inset:0;border-radius:50%;border:2px solid #E65F2B"></div><div class="lb-main" style="position:absolute;left:0;top:0;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 32% 26%, rgba(255,255,255,0.26), rgba(255,255,255,0) 46%), rgba(184,135,110,0.5);border:1px solid rgba(249,248,246,0.3);box-shadow:inset 0 0 22px rgba(249,248,246,0.10), 0 0 26px rgba(184,135,110,0.28);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:grid;place-items:center;font-weight:700;color:#F9F8F6;font-size:19px">Anxiety</div><div class="lb-dot" style="position:absolute;left:92px;top:96px;width:30px;height:30px;border-radius:50%;background:rgba(249,248,246,0.85);box-shadow:0 0 0 6px rgba(249,248,246,0.25)"></div></div><div class="lb-card" style="position:absolute;left:24px;right:24px;top:36px;padding:22px 22px 20px;border-radius:26px;background:rgba(249,248,246,0.08);border:1px solid rgba(249,248,246,0.28);box-shadow:0 0 30px rgba(230,95,43,0.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)"><p style="margin:0 0 8px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#E65F2B;font-weight:600">For anxiety</p><p style="margin:0;font-family:'Young Serif',serif;font-size:21px;line-height:1.3;color:#F9F8F6">Give all your worries to Him, because He cares for you.</p><p style="margin:10px 0 0;font-size:14px;color:#CDBFB6">1 Peter 5:7</p></div></div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:0 22px 34px"><button class="lb-start" data-act="toEmotion" style="width:100%;min-height:54px;border:0;border-radius:999px;background:#E65F2B;color:#1A1614;font-size:17px;font-weight:600;cursor:pointer">Start</button>
 <p style="margin:16px 0 0;text-align:center;font-size:14px;color:#CDBFB6">Already have an account? <span data-act="signin" style="color:#F9F8F6;font-weight:600;text-decoration:underline;cursor:pointer;padding:8px 2px">Sign in</span></p></div>
 </section>
 <section class="layer" id="L_dev" style="background:radial-gradient(circle at 50% 38%, #2E2826 0%, #23201F 55%, #1B1817 100%)">
@@ -66,8 +76,8 @@ button{font-family:'Instrument Sans',sans-serif;-webkit-appearance:none;appearan
 <p style="margin:0;font-family:'Young Serif',serif;font-size:24px;line-height:1.35">In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God. And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus.</p>
 <p style="margin:8px 0 0;font-size:12px;color:#CDBFB6">World English Bible</p>
 <div style="margin:26px 0 0;padding:16px 18px;border-radius:16px;background:rgba(249,248,246,0.07);border-left:4px solid #E65F2B"><p style="margin:0 0 4px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#CDBFB6;font-weight:600">Core truth</p><p style="margin:0;font-size:17px;line-height:1.4;font-weight:600">You do not have to carry tomorrow. God is near, and He invites you to hand Him what weighs on you.</p></div>
-<p style="margin:24px 0 0;font-size:16px;line-height:1.65;color:#E8DED7">Anxiety tends to live in the future, rehearsing what could go wrong. Paul does not tell the Philippians to feel nothing. He gives them somewhere to put it: bring it to God, with thanks, and say it out loud. Notice the promise is not that every problem disappears. It is that peace stands guard over your heart and your mind, like a sentry at the door. Today you are not asked to fix everything. You are asked to name what is on your chest, hand it over, and let the peace that does not make sense to you settle in the space it leaves.</p>
-<div style="margin:24px 0 0;padding:16px 18px;border-radius:16px;border:1.5px solid rgba(230,95,43,0.7);background:rgba(230,95,43,0.08)"><p style="margin:0 0 4px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#E65F2B;font-weight:600">Try this today</p><p style="margin:0;font-size:16px;line-height:1.5">Write down the one worry that keeps returning. Pray it aloud, once, and add one thing you are thankful for.</p></div>
+<p style="margin:24px 0 0;font-size:16px;line-height:1.65;color:#E8DED7"><b style="font-weight:700;color:#F9F8F6">Anxiety</b> tends to live in the future, rehearsing what could go wrong. Paul does not tell the Philippians to feel nothing. He gives them somewhere to put it: bring it to God, with thanks, and say it out loud. Notice the promise is not that every problem disappears. It is that peace stands guard over your heart and your mind, like a sentry at the door. Today you are not asked to fix everything. You are asked to name what is on your chest, hand it over, and let the peace that does not make sense to you settle in the space it leaves.</p>
+<div class="act" data-kind="dev" style="margin:24px 0 0;padding:16px 18px;border-radius:16px;border:1.5px solid rgba(230,95,43,0.7);background:rgba(230,95,43,0.08)"></div>
 <p style="margin:20px 0 0;text-align:center;font-size:12px;color:#CDBFB6">Placeholder text. Final devotionals are written and theology-vetted.</p>
 </div>
 <div style="position:absolute;left:0;right:0;bottom:0;padding:44px 22px 30px;background:linear-gradient(to top,#1B1817 55%,rgba(27,24,23,0))"><button data-act="markRead" style="width:100%;min-height:54px;border:0;border-radius:999px;background:#E65F2B;color:#1A1614;font-size:17px;font-weight:600;cursor:pointer">Mark as read</button></div>
@@ -81,8 +91,8 @@ button{font-family:'Instrument Sans',sans-serif;-webkit-appearance:none;appearan
 <p style="margin:0;font-family:'Young Serif',serif;font-size:24px;line-height:1.35">It is because of Yahweh's loving kindnesses that we are not consumed, because his compassion doesn't fail. They are new every morning. Great is your faithfulness.</p>
 <p style="margin:8px 0 0;font-size:12px;color:#CDBFB6">World English Bible</p>
 <div style="margin:26px 0 0;padding:16px 18px;border-radius:16px;background:rgba(249,248,246,0.07);border-left:4px solid #E65F2B"><p style="margin:0 0 4px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;color:#CDBFB6">Core truth</p><p style="margin:0;font-size:17px;line-height:1.4;font-weight:600">Whatever yesterday held, today comes with fresh mercy.</p></div>
-<p style="margin:24px 0 0;font-size:16px;line-height:1.65;color:#E8DED7">These words were written in the ruins of Jerusalem, by a man who had every reason to despair. In the middle of loss he stops and remembers what has not changed. God's kindness has not run out. It does not need to be earned back each morning. It simply arrives, like daylight, whether or not you feel ready for it. Start today from mercy rather than from your to-do list, and let that set the pace of the hours ahead.</p>
-<div style="margin:24px 0 0;padding:16px 18px;border-radius:16px;border:1.5px solid rgba(230,95,43,0.7);background:rgba(230,95,43,0.08)"><p style="margin:0 0 4px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;color:#E65F2B">Try this today</p><p style="margin:0;font-size:16px;line-height:1.5">Before you pick up your phone tomorrow morning, say thank you for one thing that is new.</p></div>
+<p style="margin:24px 0 0;font-size:16px;line-height:1.65;color:#E8DED7">These words were written in the ruins of Jerusalem, by a man who had every reason to despair. In the middle of loss he stops and remembers what has not changed. God's <b style="font-weight:700;color:#F9F8F6">kindness</b> has not run out. It does not need to be earned back each morning. It simply arrives, like daylight, whether or not you feel ready for it. Start today from mercy rather than from your to-do list, and let that set the pace of the hours ahead.</p>
+<div class="act" data-kind="wotd" style="margin:24px 0 0;padding:16px 18px;border-radius:16px;border:1.5px solid rgba(230,95,43,0.7);background:rgba(230,95,43,0.08)"></div>
 <p style="margin:20px 0 0;text-align:center;font-size:12px;color:#CDBFB6">Placeholder text. Final devotionals are written and theology-vetted.</p></div>
 <div style="position:absolute;left:0;right:0;bottom:0;padding:44px 22px 30px;background:linear-gradient(to top,#1B1817 55%,rgba(27,24,23,0))"><button data-act="markRead" style="width:100%;min-height:54px;border-radius:999px;background:#E65F2B;color:#1A1614;border:0;font-size:16px;font-weight:600;cursor:pointer">Mark as read</button></div>
 </section>
@@ -152,7 +162,13 @@ button{font-family:'Instrument Sans',sans-serif;-webkit-appearance:none;appearan
 <h1 style="font-family:'Young Serif',serif;font-weight:400;font-size:30px;line-height:1.15;margin:0 0 10px"><span id="c2t">Your prayer is with Him</span></h1>
 <p style="margin:0;font-size:16px;color:#CDBFB6">Four days in a row.</p>
 <div style="margin:36px 0 0;display:flex;justify-content:space-between;padding:0 6px"><div style="text-align:center"><div style="width:34px;height:34px;border-radius:50%;background:#E65F2B;box-shadow:0 0 18px rgba(230,95,43,0.6)"></div><div style="margin-top:6px;font-size:12px;color:#CDBFB6">M</div></div><div style="text-align:center"><div style="width:34px;height:34px;border-radius:50%;background:#E65F2B;box-shadow:0 0 18px rgba(230,95,43,0.6)"></div><div style="margin-top:6px;font-size:12px;color:#CDBFB6">T</div></div><div style="text-align:center"><div style="width:34px;height:34px;border-radius:50%;background:#E65F2B;box-shadow:0 0 18px rgba(230,95,43,0.6)"></div><div style="margin-top:6px;font-size:12px;color:#CDBFB6">W</div></div><div style="text-align:center"><div style="width:34px;height:34px;border-radius:50%;background:#E65F2B;box-shadow:0 0 18px rgba(230,95,43,0.6)"></div><div style="margin-top:6px;font-size:12px;color:#CDBFB6">T</div></div><div style="text-align:center"><div style="width:34px;height:34px;border-radius:50%;background:rgba(249,248,246,0.08)"></div><div style="margin-top:6px;font-size:12px;color:#CDBFB6">F</div></div><div style="text-align:center"><div style="width:34px;height:34px;border-radius:50%;background:rgba(249,248,246,0.08)"></div><div style="margin-top:6px;font-size:12px;color:#CDBFB6">S</div></div><div style="text-align:center"><div style="width:34px;height:34px;border-radius:50%;background:rgba(249,248,246,0.08)"></div><div style="margin-top:6px;font-size:12px;color:#CDBFB6">S</div></div></div></div>
-<div style="position:absolute;left:0;right:0;bottom:0;padding:0 22px 34px"><button data-act="toEmotion" style="width:100%;min-height:54px;border-radius:999px;background:#E65F2B;color:#1A1614;border:0;font-size:16px;font-weight:600;cursor:pointer">Another feeling</button><button data-act="profile" style="width:100%;min-height:48px;margin-top:6px;border:0;background:transparent;color:#CDBFB6;font-size:15px;cursor:pointer">See my days</button></div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:0 22px 34px"><button data-act="okay" style="width:100%;min-height:54px;border-radius:999px;background:#E65F2B;color:#1A1614;border:0;font-size:16px;font-weight:600;cursor:pointer">I'm okay for today</button><button data-act="more" style="width:100%;min-height:54px;margin-top:10px;border-radius:999px;background:transparent;color:#F9F8F6;border:1.5px solid rgba(249,248,246,0.6);font-size:16px;font-weight:600;cursor:pointer">I need more</button><button data-act="toEmotion" style="width:100%;min-height:46px;margin-top:6px;border:0;background:transparent;color:#CDBFB6;font-size:15px;cursor:pointer">Another feeling</button><button data-act="profile" style="width:100%;min-height:44px;border:0;background:transparent;color:#CDBFB6;font-size:15px;cursor:pointer">See my days</button></div>
+</section>
+<section class="layer" id="L_bye" style="background:radial-gradient(circle at 50% 38%, #2E2826 0%, #23201F 55%, #1B1817 100%)">
+<div style="padding:150px 28px 0;text-align:center"><svg width="62" height="86" role="img" aria-label="Soulfiy" style="display:block;margin:0 auto"><use href="#logo"/></svg>
+<h1 style="font-family:'Young Serif',serif;font-weight:400;font-size:36px;line-height:1.12;margin:30px 0 12px">Go well today</h1>
+<p style="margin:0;font-size:17px;line-height:1.5;color:#CDBFB6">The word is with you. Come back tomorrow.</p></div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:0 22px 34px"><button data-act="profile" style="width:100%;min-height:54px;border-radius:999px;background:#E65F2B;color:#1A1614;border:0;font-size:16px;font-weight:600;cursor:pointer">See my days</button><button data-act="toEmotion" style="width:100%;min-height:48px;margin-top:6px;border:0;background:transparent;color:#CDBFB6;font-size:15px;cursor:pointer">Another feeling</button></div>
 </section>
 <section class="layer" id="L_profile" style="background:radial-gradient(circle at 50% 38%, #2E2826 0%, #23201F 55%, #1B1817 100%)">
 <div class="scr" style="position:absolute;inset:0 0 78px 0;overflow-y:auto;padding:56px 22px 20px;box-sizing:border-box">
@@ -243,26 +259,70 @@ b: { rgb: '110,26,36', a: 0.72, fg: '#F9F8F6', qa: 0.95, qfg: '#F9F8F6' },
 n: { rgb: '120,92,82', a: 0.55, fg: '#F9F8F6', qa: 0.95, qfg: '#F9F8F6' }
 };
 
+
+const PAL = (new URLSearchParams(location.search).get('pal') || '').toUpperCase();
+if (PAL === 'B' || PAL === 'C') {
+  tones.w = { rgb: '250,232,178', a: 0.66, fg: '#1A1614', qa: 0.96, qfg: '#1A1614' };
+  tones.c = { rgb: '112,146,190', a: 0.58, fg: '#F9F8F6', qa: 0.95, qfg: '#1A1614' };
+  tones.b = { rgb: '138,98,172', a: 0.64, fg: '#F9F8F6', qa: 0.95, qfg: '#F9F8F6' };
+  tones.n = { rgb: '132,128,122', a: 0.58, fg: '#F9F8F6', qa: 0.95, qfg: '#F9F8F6' };
+  let css = '.lb-main{background:radial-gradient(circle at 32% 26%, rgba(255,255,255,0.26), rgba(255,255,255,0) 46%), rgba(112,146,190,0.58) !important;box-shadow:inset 0 0 22px rgba(249,248,246,0.10), 0 0 26px rgba(112,146,190,0.35) !important}';
+  if (PAL === 'C') css += '.layer[style*="#2E2826"]{background:radial-gradient(circle at 50% 38%, #5A534E 0%, #48423E 55%, #3A3532 100%) !important}';
+  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+}
+
+
+const SYN = { encouraged:'Hope', encouragement:'Hope', hopeful:'Hope', optimistic:'Hope', happy:'Joy', excited:'Joy', glad:'Joy', cheerful:'Joy', thankful:'Gratitude', grateful:'Gratitude', blessed:'Gratitude', amazed:'Awe', wonder:'Awe', longing:'Yearning', restless:'Yearning', homesick:'Yearning', calm:'Peace', peaceful:'Peace', content:'Peace', settled:'Peace', anxious:'Anxiety', worried:'Anxiety', nervous:'Anxiety', stressed:'Overwhelmed', 'under pressure':'Overwhelmed', swamped:'Overwhelmed', sad:'Sadness', down:'Sadness', low:'Sadness', blue:'Sadness', heartbroken:'Grief', mourning:'Grief', loss:'Grief', grieving:'Grief', lonely:'Loneliness', alone:'Loneliness', isolated:'Loneliness', hopeless:'Despair', despairing:'Despair', unsure:'Doubt', doubtful:'Doubt', questioning:'Doubt', 'let down':'Disappointment', disappointed:'Disappointment', discouraged:'Disappointment', angry:'Anger', mad:'Anger', furious:'Anger', annoyed:'Frustration', irritated:'Frustration', frustrated:'Frustration', afraid:'Fear', scared:'Fear', fearful:'Fear', terrified:'Fear', ashamed:'Shame', embarrassed:'Shame', guilty:'Guilt', regret:'Guilt', remorse:'Guilt', betrayed:'Betrayal', 'stabbed in the back':'Betrayal', numb:'Emptiness', empty:'Emptiness', hollow:'Emptiness', flat:'Apathy', unmotivated:'Apathy', indifferent:'Apathy', confused:'Confusion', foggy:'Confusion', lost:'Need Guidance', stuck:'Need Guidance', directionless:'Need Guidance', 'left out':'FOMO', 'missing out':'FOMO', envious:'FOMO', insecure:'Inadequacy', 'not enough':'Inadequacy', inadequate:'Inadequacy', tired:'Weary', exhausted:'Weary', drained:'Weary', 'burnt out':'Weary', burnout:'Weary' };
+function matchFeel(raw) {
+  const q = raw.trim().toLowerCase();
+  if (!q) return null;
+  const names = Object.keys(tone);
+  let hit = names.find((n) => n.toLowerCase() === q);
+  if (hit) return { emo: hit, exact: true };
+  if (SYN[q]) return { emo: SYN[q] };
+  hit = names.find((n) => n.toLowerCase().startsWith(q) && q.length >= 3);
+  if (hit) return { emo: hit, exact: true };
+  const k = Object.keys(SYN).find((w) => (w.startsWith(q) || q.startsWith(w)) && Math.min(w.length, q.length) >= 4);
+  if (k) return { emo: SYN[k] };
+  return null;
+}
+function goFeel() {
+  const inp = $('feelIn'), msg = $('feelMsg');
+  const raw = inp.value.trim();
+  if (!raw) return;
+  const m = matchFeel(raw);
+  if (!m) {
+    msg.style.display = 'block';
+    msg.textContent = 'We don\'t have that one yet. Try another word, or tap the bubble that feels closest.';
+    log('typed feeling (no match): ' + raw);
+    return;
+  }
+  msg.style.display = 'none'; inp.value = ''; inp.blur();
+  const uw = raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase();
+  S.picked = m.emo; renderCard(); styleBubbles();
+  if (m.exact && uw.toLowerCase() === m.emo.toLowerCase()) { log('typed feeling: ' + m.emo); openDev(m.emo); }
+  else { log('typed feeling: ' + raw + ' -> ' + m.emo); openDev(m.emo, uw); }
+}
 const hi = 'radial-gradient(circle at 32% 26%, rgba(255,255,255,0.26), rgba(255,255,255,0) 46%), ';
-const S = { screen: 'landing', signedIn: false, picked: null, devTitle: '', chip: null, saved: false, time: 'Morning 7:30', pan: 0, moved: false };
+const S = { done: 0, act: {}, screen: 'landing', signedIn: false, picked: null, devTitle: '', chip: null, saved: false, time: 'Morning 7:30', pan: 0, moved: false };
 const $ = (id) => document.getElementById(id);
 const t0 = Date.now(); let LOG = [];
 try { LOG = JSON.parse(localStorage.getItem('soulfiy_log') || '[]'); } catch (e) {}
 function log(ev) { LOG.push(((Date.now() - t0) / 1000).toFixed(1) + 's  ' + ev); try { localStorage.setItem('soulfiy_log', JSON.stringify(LOG.slice(-400))); } catch (e) {} }
 function go(s) {
-  S.screen = s;
+  S.screen = s; if (s === 'confirm1' || s === 'confirm2') S.done = (S.done || 0) + 1;
   document.querySelectorAll('.layer').forEach((el) => { el.style.display = el.id === 'L_' + s ? 'block' : 'none'; });
   const sc = document.querySelector('#L_' + s + ' .scr'); if (sc) sc.scrollTop = 0;
   log('screen: ' + s);
 }
-function openDev(title) {
+function openDev(title, uw) {
   S.devTitle = title; S.chip = null;
-  if (title === 'Word of the Day') { go('wotd'); } else { $('devTag').textContent = title; go('dev'); }
-  renderChips();
+  if (title === 'Word of the Day') { go('wotd'); } else { $('devTag').textContent = uw || title; go('dev'); }
+  renderChips(); S.act = {}; renderAct();
 }
 function renderCard() {
   const slot = $('cardSlot');
-  if (!S.picked) { slot.innerHTML = '<p style="margin:0;width:100%;text-align:center;font-size:15px;line-height:1.4;color:#CDBFB6">Tap what you feel. A short word will meet you there.</p>'; return; }
+  if (!S.picked) { slot.innerHTML = '<p style="margin:0;width:100%;text-align:center;font-size:15px;line-height:1.4;color:#CDBFB6">' + (S.done ? 'Want to unpack another feeling? Tap the one that is next.' : 'Tap the feeling taking the most space today. A short reading will meet you there.') + '</p>'; return; }
   const t = tones[tone[S.picked]];
   slot.innerHTML = '<button id="cardBtn" style="width:100%;min-height:80px;display:flex;align-items:center;gap:14px;text-align:left;padding:12px 14px 12px 18px;box-sizing:border-box;border-radius:22px;background:rgba(' + t.rgb + ',' + t.a + ');color:' + t.fg + ';border:1.5px solid rgba(255,214,190,0.85);box-shadow:0 0 28px rgba(230,95,43,0.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer"><span style="flex-grow:1;display:block"><span style="display:block;font-family:\'Young Serif\',serif;font-size:20px;line-height:1.15">' + S.picked + '</span><span style="display:block;font-size:14px;line-height:1.35;margin-top:3px;font-weight:500">' + defs[S.picked] + '</span></span><span aria-hidden="true" style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#E65F2B;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1614" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>';
   $('cardBtn').onclick = () => { log('open via card: ' + S.picked); openDev(S.picked); };
@@ -329,7 +389,30 @@ function renderChips() {
     b.style.cssText = 'min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid ' + (on ? '#E65F2B' : 'rgba(249,248,246,0.2)') + ';background:' + (on ? '#E65F2B' : 'rgba(249,248,246,0.08)') + ';color:' + (on ? '#1A1614' : '#F9F8F6') + ';font-size:15px;font-weight:600;cursor:pointer';
     b.onclick = () => { S.chip = on ? null : l; log('prayer chip: ' + (S.chip || 'none')); renderChips(); }; $('chips').appendChild(b); });
 }
+
+const ACTDATA = {
+  dev: { bridge: 'Worry and thanks belong together. Name what you are carrying, then name one thing that is still good. Choose one way to practise today.',
+    opts: [['A small step', 'Write down the one worry that keeps returning, then one thing you are thankful for.'], ['A thought to practise', 'When the worry returns, pause and say: "Thank You that You are near."'], ['Carry it forward', 'Read the verse once at lunchtime and once tonight, and thank God for one thing each time.'], ['Practise this today', 'Pray the worry out loud, once, and add one thing you are thankful for.']] },
+  wotd: { bridge: 'Mercy is new every morning. Choose one way to say thank you today.',
+    opts: [['A small step', 'Write down one thing from yesterday that you are grateful for.'], ['A thought to practise', 'Each time you notice the time today, think: "Your mercies are new."'], ['Carry it forward', 'Take the verse with you. Read it again tonight and say thank you.'], ['Practise this today', 'Before you pick up your phone tomorrow morning, say thank you for one thing that is new.']] }
+};
+function renderAct() {
+  document.querySelectorAll('.act').forEach((box) => {
+    const kind = box.getAttribute('data-kind'), D = ACTDATA[kind], sel = S.act[kind];
+    box.innerHTML = '';
+    const lab = document.createElement('p'); lab.style.cssText = 'margin:0 0 6px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#E65F2B;font-weight:600'; lab.textContent = 'Try this today'; box.appendChild(lab);
+    const br = document.createElement('p'); br.style.cssText = 'margin:0 0 12px;font-size:16px;line-height:1.5'; br.textContent = D.bridge; box.appendChild(br);
+    const row = document.createElement('div'); row.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px'; box.appendChild(row);
+    D.opts.forEach((o) => { const on = sel === o[0]; const b = document.createElement('button'); b.textContent = o[0];
+      b.style.cssText = 'min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid ' + (on ? '#E65F2B' : 'rgba(249,248,246,0.3)') + ';background:' + (on ? '#E65F2B' : 'transparent') + ';color:' + (on ? '#1A1614' : '#F9F8F6') + ';font-size:15px;font-weight:600;cursor:pointer';
+      b.onclick = () => { S.act[kind] = on ? null : o[0]; log('action chosen (' + kind + '): ' + (S.act[kind] || 'none')); renderAct(); }; row.appendChild(b); });
+    const tx = document.createElement('p'); tx.style.cssText = 'margin:12px 0 0;font-size:15px;line-height:1.5;color:' + (sel ? '#F9F8F6' : '#CDBFB6');
+    const pick = D.opts.find((o) => o[0] === sel); tx.textContent = pick ? pick[1] : 'Optional. Pick one, or skip.'; box.appendChild(tx);
+  });
+}
 const ACT = {
+  okay: () => { log('post-reading choice: okay for today'); go('bye'); },
+  more: () => { log('post-reading choice: need more'); openDev(S.devTitle); },
   toEmotion: () => { S.picked = null; renderCard(); styleBubbles(); go('emotion'); },
   signin: () => { S.signedIn = true; ACT.toEmotion(); },
   wod: () => { log('open: Word of the Day'); openDev('Word of the Day'); },
@@ -347,12 +430,12 @@ let STAGE_SCALE = 1;
 function fit() { const w = window.innerWidth, h = window.innerHeight; STAGE_SCALE = Math.min(w / 390, h / 844); const st = $('stage'); st.style.transform = 'translate(-50%, -50%) scale(' + STAGE_SCALE + ')'; }
 window.addEventListener('resize', fit); fit();
 function hotspot(id, fn) { let n = 0, tm = null; $(id).addEventListener('click', () => { n++; clearTimeout(tm); tm = setTimeout(() => { n = 0; }, 900); if (n >= 3) { n = 0; fn(); } }); }
-hotspot('hsReset', () => { log('--- RESET ---'); S.signedIn = false; S.picked = null; S.chip = null; S.pan = 0; setPan(0, false); renderCard(); styleBubbles(); go('landing'); });
+hotspot('hsReset', () => { log('--- RESET ---'); S.signedIn = false; S.picked = null; S.chip = null; S.done = 0; S.act = {}; S.pan = 0; setPan(0, false); renderCard(); styleBubbles(); go('landing'); });
 hotspot('hsLog', () => { $('logText').value = LOG.join('\n'); $('logBox').style.display = 'flex'; });
 $('logClose').onclick = () => { $('logBox').style.display = 'none'; };
 $('logClear').onclick = () => { LOG = []; try { localStorage.removeItem('soulfiy_log'); } catch (e) {} $('logText').value = ''; };
 $('logCopy').onclick = () => { $('logText').select(); try { document.execCommand('copy'); } catch (e) {} };
-buildBubbles(); setupPan(); renderTimes(); renderChips();
+$('feelGo').onclick = goFeel; $('feelIn').addEventListener('keydown', (e) => { if (e.key === 'Enter') goFeel(); }); if (PAL) log('palette ' + PAL); buildBubbles(); setupPan(); renderTimes(); renderChips(); renderAct();
 if (location.hash === '#returning') { S.signedIn = true; go('emotion'); } else { go('landing'); }
 log('--- session start' + (S.signedIn ? ' (returning)' : ' (first run)') + ' ---');
 
