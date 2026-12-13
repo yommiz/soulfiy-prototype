@@ -1,0 +1,2120 @@
+{
+  "metadata": {
+    "version": "1.3",
+    "phase": "Phase 1 MVP",
+    "description": "Screen structure for emotion-driven Bible devotional app",
+    "note": "Emotion Bubble screen (Screen 4) is heavily detailed for design focus. Group and admin screens have basic structure. Expand as needed. v1.1: added Prayer Note (screen_5b, MVP) and Where God Met You (screen_7b, Phase 2). Emotion bubbles are text-only (no emoji/icon field). v1.2: Journal (screen_8/8b/8c, v1), safeguarding interstitial (5c), privacy screen (9); Prayer Note offline/analytics/rotation/acceptance criteria. v1.3: emotion taxonomy replaced with 28 canonical ids (see BRD.md v1.3); bubble grid updated; new colours are provisional until the brand palette is applied. Business rules live in BRD.md. Brand palette applied (v1.3 patch): 28 emotion bubbles mapped to palette tones (paper, clay, burgundy, warm brown) to match soulfiy-prototype.html; greys derived from charcoal and clay. Palette variants B/C still to be tested.",
+    "prayer_note_design_principles": [
+      "Response to the Word, never a gate before it",
+      "Prayer language, never clinical language (no 'triggers', 'intensity', 'coping', 'mood score')",
+      "Every field optional; skip is one tap with no guilt copy",
+      "Private by default; never visible to groups unless explicitly shared per entry"
+    ],
+    "emotion_taxonomy": {
+      "count": 28,
+      "rule": "Each emotion is its own id; never combine (e.g. 'Sadness/Grief'). Content sources must tag rows with these exact ids.",
+      "ids": [
+        "emotion_anxiety",
+        "emotion_fear",
+        "emotion_sadness",
+        "emotion_grief",
+        "emotion_anger",
+        "emotion_frustration",
+        "emotion_loneliness",
+        "emotion_betrayal",
+        "emotion_apathy",
+        "emotion_emptiness",
+        "emotion_despair",
+        "emotion_guilt",
+        "emotion_shame",
+        "emotion_gratitude",
+        "emotion_joy",
+        "emotion_peace",
+        "emotion_awe",
+        "emotion_hope",
+        "emotion_yearning",
+        "emotion_need_guidance",
+        "emotion_fomo",
+        "emotion_inadequacy",
+        "emotion_overwhelmed",
+        "emotion_eco_anxiety",
+        "emotion_confusion",
+        "emotion_doubt",
+        "emotion_disappointment",
+        "emotion_weary"
+      ]
+    },
+    "onboarding_requirement": "Onboarding must include an explicit, separate consent step before the first Prayer Note or Journal save: 'Your prayer notes and journal may reveal your faith. We store them privately so only you can see them.' [Agree] — store users.notes_consent_at. Without consent, Prayer Note and Journal are hidden (devotionals still work)."
+  },
+  "screens": [
+    {
+      "id": "screen_4",
+      "name": "Home - Emotion Bubble Grid",
+      "description": "User selects emotion from 28 bubbles. Core hook of the app.",
+      "type": "main_interaction",
+      "detail_level": "high",
+      "components": [
+        {
+          "id": "header",
+          "type": "header",
+          "label": "Header",
+          "content": "How are you feeling today?",
+          "subheader": "[Date - e.g., 'Friday, May 9']",
+          "props": {
+            "fontSize": "24px",
+            "fontWeight": "bold",
+            "color": "#2B2927",
+            "alignment": "center",
+            "spacing_bottom": "24px"
+          }
+        },
+        {
+          "id": "emotion_bubbles_grid",
+          "type": "grid",
+          "label": "Emotion Bubbles Grid",
+          "description": "28 emotion bubbles, color-coded by category",
+          "structure": {
+            "columns": 3,
+            "gap": "16px",
+            "responsive": {
+              "mobile": 2,
+              "tablet": 3,
+              "desktop": 3
+            }
+          },
+          "emotions": [
+            {
+              "id": "emotion_anxiety",
+              "name": "Anxiety",
+              "category": "negative",
+              "color_primary": "#B8876E",
+              "color_secondary": "#F3E9E4"
+            },
+            {
+              "id": "emotion_fear",
+              "name": "Fear",
+              "category": "negative",
+              "color_primary": "#6E1A24",
+              "color_secondary": "#F2E3E5"
+            },
+            {
+              "id": "emotion_sadness",
+              "name": "Sadness",
+              "category": "negative",
+              "color_primary": "#B8876E",
+              "color_secondary": "#F3E9E4"
+            },
+            {
+              "id": "emotion_grief",
+              "name": "Grief",
+              "category": "negative",
+              "color_primary": "#B8876E",
+              "color_secondary": "#F3E9E4"
+            },
+            {
+              "id": "emotion_anger",
+              "name": "Anger",
+              "category": "negative",
+              "color_primary": "#6E1A24",
+              "color_secondary": "#F2E3E5"
+            },
+            {
+              "id": "emotion_frustration",
+              "name": "Frustration",
+              "category": "negative",
+              "color_primary": "#6E1A24",
+              "color_secondary": "#F2E3E5"
+            },
+            {
+              "id": "emotion_loneliness",
+              "name": "Loneliness",
+              "category": "negative",
+              "color_primary": "#B8876E",
+              "color_secondary": "#F3E9E4"
+            },
+            {
+              "id": "emotion_betrayal",
+              "name": "Betrayal",
+              "category": "negative",
+              "color_primary": "#6E1A24",
+              "color_secondary": "#F2E3E5"
+            },
+            {
+              "id": "emotion_apathy",
+              "name": "Apathy",
+              "category": "negative",
+              "color_primary": "#785C52",
+              "color_secondary": "#EEE8E5"
+            },
+            {
+              "id": "emotion_emptiness",
+              "name": "Emptiness",
+              "category": "negative",
+              "color_primary": "#785C52",
+              "color_secondary": "#EEE8E5"
+            },
+            {
+              "id": "emotion_despair",
+              "name": "Despair",
+              "category": "negative",
+              "color_primary": "#B8876E",
+              "color_secondary": "#F3E9E4"
+            },
+            {
+              "id": "emotion_guilt",
+              "name": "Guilt",
+              "category": "negative",
+              "color_primary": "#6E1A24",
+              "color_secondary": "#F2E3E5"
+            },
+            {
+              "id": "emotion_shame",
+              "name": "Shame",
+              "category": "negative",
+              "color_primary": "#6E1A24",
+              "color_secondary": "#F2E3E5"
+            },
+            {
+              "id": "emotion_gratitude",
+              "name": "Gratitude",
+              "category": "positive",
+              "color_primary": "#F9F8F6",
+              "color_secondary": "#F3EFEC"
+            },
+            {
+              "id": "emotion_joy",
+              "name": "Joy",
+              "category": "positive",
+              "color_primary": "#F9F8F6",
+              "color_secondary": "#F3EFEC"
+            },
+            {
+              "id": "emotion_peace",
+              "name": "Peace",
+              "category": "positive",
+              "color_primary": "#F9F8F6",
+              "color_secondary": "#F3EFEC"
+            },
+            {
+              "id": "emotion_awe",
+              "name": "Awe",
+              "category": "positive",
+              "color_primary": "#F9F8F6",
+              "color_secondary": "#F3EFEC"
+            },
+            {
+              "id": "emotion_hope",
+              "name": "Hope",
+              "category": "positive",
+              "color_primary": "#F9F8F6",
+              "color_secondary": "#F3EFEC"
+            },
+            {
+              "id": "emotion_yearning",
+              "name": "Yearning",
+              "category": "modern",
+              "color_primary": "#F9F8F6",
+              "color_secondary": "#F3EFEC"
+            },
+            {
+              "id": "emotion_need_guidance",
+              "name": "Need Guidance",
+              "category": "modern",
+              "color_primary": "#785C52",
+              "color_secondary": "#EEE8E5"
+            },
+            {
+              "id": "emotion_fomo",
+              "name": "FOMO",
+              "category": "modern",
+              "color_primary": "#785C52",
+              "color_secondary": "#EEE8E5"
+            },
+            {
+              "id": "emotion_inadequacy",
+              "name": "Inadequacy",
+              "category": "modern",
+              "color_primary": "#785C52",
+              "color_secondary": "#EEE8E5"
+            },
+            {
+              "id": "emotion_overwhelmed",
+              "name": "Overwhelmed",
+              "category": "modern",
+              "color_primary": "#785C52",
+              "color_secondary": "#EEE8E5"
+            },
+            {
+              "id": "emotion_eco_anxiety",
+              "name": "Eco-Anxiety",
+              "category": "modern",
+              "color_primary": "#785C52",
+              "color_secondary": "#EEE8E5"
+            },
+            {
+              "id": "emotion_confusion",
+              "name": "Confusion",
+              "category": "modern",
+              "color_primary": "#785C52",
+              "color_secondary": "#EEE8E5"
+            },
+            {
+              "id": "emotion_doubt",
+              "name": "Doubt",
+              "category": "negative",
+              "color_primary": "#B8876E",
+              "color_secondary": "#F3E9E4"
+            },
+            {
+              "id": "emotion_disappointment",
+              "name": "Disappointment",
+              "category": "negative",
+              "color_primary": "#B8876E",
+              "color_secondary": "#F3E9E4"
+            },
+            {
+              "id": "emotion_weary",
+              "name": "Weary",
+              "category": "negative",
+              "color_primary": "#785C52",
+              "color_secondary": "#EEE8E5"
+            }
+          ],
+          "bubble_props": {
+            "shape": "circle",
+            "size_diameter": "80px",
+            "border_radius": "50%",
+            "tap_target_min": "44px",
+            "animation": "scale_on_hover",
+            "animation_scale": 1.1,
+            "animation_duration": "150ms",
+            "shadow": "0px 2px 8px rgba(0,0,0,0.1)",
+            "shadow_hover": "0px 4px 12px rgba(0,0,0,0.15)",
+            "label": "Text-only emotion name inside circle; no emoji, no icon"
+          },
+          "interaction": {
+            "trigger": "tap",
+            "action": "navigate_to_devotional",
+            "target_screen": "screen_5"
+          }
+        },
+        {
+          "id": "bottom_nav",
+          "type": "navigation",
+          "label": "Bottom Navigation (if space)",
+          "items": [
+            {
+              "label": "Home",
+              "icon": "home",
+              "active": true
+            },
+            {
+              "label": "Journal",
+              "icon": "book",
+              "navigation": "screen_8"
+            },
+            {
+              "label": "Profile",
+              "icon": "person",
+              "navigation": "screen_7"
+            },
+            {
+              "label": "Settings",
+              "icon": "settings",
+              "navigation": "settings"
+            }
+          ],
+          "props": {
+            "position": "sticky_bottom",
+            "background": "#F9F8F6",
+            "border_top": "1px solid #E4DBD5"
+          }
+        }
+      ],
+      "data_sources": [
+        {
+          "source": "emotions",
+          "query": "SELECT * FROM emotions ORDER BY category, name",
+          "caching": "static"
+        },
+        {
+          "source": "user_emotion_logs",
+          "query": "SELECT emotion_id FROM user_emotion_logs WHERE user_id = {user_id} AND DATE(logged_at) = TODAY()",
+          "purpose": "Check if emotion already logged today (optional highlight)"
+        }
+      ],
+      "business_logic": [
+        "Display all 28 emotions, grouped by category visually",
+        "If user has already logged an emotion today, optionally highlight/show 'Already logged' toast",
+        "Tap bubble → fetch devotional for that emotion from devotionals table (random or most recent published)",
+        "Navigate to Screen 5 (Devotional View)"
+      ]
+    },
+    {
+      "id": "screen_5",
+      "name": "Emotion Selected - Devotional View",
+      "description": "Display devotional tailored to selected emotion",
+      "type": "content_view",
+      "detail_level": "medium",
+      "components": [
+        {
+          "id": "header_nav",
+          "type": "header",
+          "label": "Header with Back",
+          "content": "[Emotion name] + Back button",
+          "props": {
+            "layout": "flex",
+            "justify": "space-between"
+          }
+        },
+        {
+          "id": "verse_reference",
+          "type": "text",
+          "label": "Verse Reference",
+          "content": "{verse_reference}",
+          "props": {
+            "fontSize": "14px",
+            "color": "#6B5F5A",
+            "alignment": "center",
+            "margin_bottom": "16px"
+          }
+        },
+        {
+          "id": "core_truth",
+          "type": "text_section",
+          "label": "Core Truth",
+          "content": "{core_truth}",
+          "props": {
+            "fontWeight": "bold",
+            "fontSize": "16px",
+            "color": "#2B2927",
+            "margin_bottom": "16px",
+            "padding": "12px",
+            "background": "#F3EFEC"
+          }
+        },
+        {
+          "id": "devotional_text",
+          "type": "text_body",
+          "label": "Devotional Text",
+          "content": "{text}",
+          "props": {
+            "fontSize": "16px",
+            "lineHeight": "1.6",
+            "color": "#2B2927",
+            "margin_bottom": "16px"
+          }
+        },
+        {
+          "id": "action_step",
+          "type": "text_section",
+          "label": "Action Step",
+          "content": "{action_step}",
+          "props": {
+            "fontStyle": "italic",
+            "fontSize": "15px",
+            "color": "#2B2927",
+            "margin_bottom": "24px",
+            "padding": "12px",
+            "background": "#F9F8F6"
+          }
+        },
+        {
+          "id": "source_attribution",
+          "type": "text",
+          "label": "Source Attribution (optional)",
+          "content": "From {source.author}",
+          "props": {
+            "fontSize": "12px",
+            "color": "#9C918C",
+            "alignment": "center"
+          }
+        },
+        {
+          "id": "mark_read_button",
+          "type": "button",
+          "label": "Mark as Read Button",
+          "text": "Mark as Read",
+          "props": {
+            "position": "sticky_bottom",
+            "background": "#6E1A24",
+            "color": "#F9F8F6",
+            "padding": "12px 24px",
+            "borderRadius": "4px",
+            "fontSize": "16px",
+            "fontWeight": "bold"
+          },
+          "interaction": {
+            "trigger": "tap",
+            "action": "mark_read",
+            "target_screen": "screen_5b"
+          }
+        }
+      ],
+      "data_sources": [
+        {
+          "source": "devotionals",
+          "query": "SELECT * FROM devotionals WHERE emotion_id = {emotion_id} AND status = 'published' ORDER BY created_at DESC LIMIT 1",
+          "purpose": "Fetch devotional for selected emotion"
+        }
+      ],
+      "business_logic": [
+        "Fetch devotional matching emotion_id",
+        "Display all fields: verse, core truth, text, action step, source",
+        "On 'Mark as Read', create user_emotion_logs record and update streak (streak never depends on writing a prayer note)",
+        "Navigate to Screen 5b (Prayer Note)"
+      ]
+    },
+    {
+      "id": "screen_5b",
+      "name": "Prayer Note",
+      "description": "Optional one-screen reflection after the devotional. Emotion and verse auto-attached; user adds an optional context chip and one prayer line.",
+      "type": "bottom_sheet_form",
+      "detail_level": "high",
+      "components": [
+        {
+          "id": "sheet_container",
+          "type": "bottom_sheet",
+          "label": "Sheet Container",
+          "props": {
+            "height": "auto (max 85vh)",
+            "borderRadius": "16px 16px 0 0",
+            "background": "#F9F8F6",
+            "accent_color": "{emotion.color_primary}",
+            "accent_background": "{emotion.color_secondary}",
+            "animation": "slide_up",
+            "animation_duration": "250ms",
+            "drag_to_dismiss": true,
+            "dismiss_action": "same as skip_button"
+          }
+        },
+        {
+          "id": "header",
+          "type": "header",
+          "label": "Header",
+          "content": "Bring it to Him",
+          "subheader": "A moment to respond. Optional.",
+          "props": {
+            "fontSize": "22px",
+            "fontWeight": "bold",
+            "color": "#2B2927",
+            "alignment": "center",
+            "subheader_fontSize": "14px",
+            "subheader_color": "#6B5F5A",
+            "spacing_bottom": "20px"
+          }
+        },
+        {
+          "id": "context_card",
+          "type": "card_readonly",
+          "label": "Auto-attached Context",
+          "description": "Shows what's already captured, so the user sees zero effort is required",
+          "content": "{emotion.name} · {devotional.verse_reference}",
+          "props": {
+            "background": "{emotion.color_secondary}",
+            "border_left": "4px solid {emotion.color_primary}",
+            "padding": "12px",
+            "borderRadius": "8px",
+            "fontSize": "14px",
+            "color": "#2B2927",
+            "margin_bottom": "20px"
+          }
+        },
+        {
+          "id": "emotion_prompt",
+          "type": "single_choice_with_other",
+          "label": "Emotion prayer prompt (optional)",
+          "content_source": "prayer_prompts table (5 per emotion_id; content master: 'Prayer prompts' tab of devotional Content sheet until imported)",
+          "content": "{prompt.question}",
+          "options": [
+            "{prompt.option_1}",
+            "{prompt.option_2}",
+            "{prompt.option_3}",
+            "{prompt.option_4}",
+            "Something else → reveals 1-line text input"
+          ],
+          "selection": "single",
+          "props": {
+            "chip_height": "40px",
+            "tap_target_min": "44px",
+            "gap": "8px",
+            "wrap": true,
+            "selected_background": "{emotion.color_primary}",
+            "selected_color": "#F9F8F6",
+            "unselected_background": "#F3EFEC",
+            "unselected_color": "#2B2927",
+            "other_input_max_length": 120,
+            "margin_bottom": "20px"
+          },
+          "rotation": "Pick the prompt for this emotion the user saw least recently; never repeat the previous prompt for the same emotion"
+        },
+        {
+          "id": "prayer_line",
+          "type": "textarea",
+          "label": "Prayer Line (optional)",
+          "prefix_text": "Lord, today…",
+          "placeholder": "Tell Him what's on your mind",
+          "props": {
+            "min_rows": 2,
+            "max_rows": 6,
+            "auto_grow": true,
+            "max_length": 500,
+            "show_counter_after": 400,
+            "fontSize": "16px",
+            "lineHeight": "1.5",
+            "fontStyle": "italic (prefix only)",
+            "background": "#F9F8F6",
+            "border": "1px solid #E4DBD5",
+            "borderRadius": "8px",
+            "padding": "12px",
+            "margin_bottom": "16px"
+          },
+          "accessibility": {
+            "voice_input": "Phase 2 (dictation button)",
+            "aria_label": "Prayer line, optional"
+          }
+        },
+        {
+          "id": "privacy_note",
+          "type": "text",
+          "label": "Privacy Reassurance",
+          "content": "🔒 Only you can see this.",
+          "props": {
+            "fontSize": "12px",
+            "color": "#9C918C",
+            "alignment": "center",
+            "margin_bottom": "16px"
+          }
+        },
+        {
+          "id": "save_button",
+          "type": "button",
+          "label": "Save Button",
+          "text": "Amen",
+          "props": {
+            "width": "100%",
+            "background": "{emotion.color_primary}",
+            "color": "#F9F8F6",
+            "padding": "14px 24px",
+            "borderRadius": "8px",
+            "fontSize": "16px",
+            "fontWeight": "bold",
+            "disabled_state": "never disabled; if all fields empty, behaves like skip"
+          },
+          "interaction": {
+            "trigger": "tap",
+            "action": "save_prayer_note",
+            "target_screen": "screen_6"
+          }
+        },
+        {
+          "id": "skip_button",
+          "type": "button_text",
+          "label": "Skip",
+          "text": "Not today",
+          "props": {
+            "fontSize": "14px",
+            "color": "#6B5F5A",
+            "alignment": "center",
+            "margin_top": "8px"
+          },
+          "interaction": {
+            "trigger": "tap",
+            "action": "skip_prayer_note",
+            "target_screen": "screen_6"
+          }
+        }
+      ],
+      "data_sources": [
+        {
+          "source": "user_emotion_logs",
+          "query": "SELECT id, emotion_id, devotional_id FROM user_emotion_logs WHERE id = {emotion_log_id}",
+          "purpose": "Link note to the log created on 'Mark as Read'"
+        },
+        {
+          "source": "prayer_notes",
+          "query": "SELECT * FROM prayer_notes WHERE emotion_log_id = {emotion_log_id}",
+          "purpose": "If user returns to same devotional today, prefill (edit not duplicate)"
+        },
+        {
+          "source": "prayer_prompts",
+          "query": "SELECT * FROM prayer_prompts WHERE emotion_id = {emotion_id} AND status = 'approved'",
+          "purpose": "Choose today's rotating prompt"
+        }
+      ],
+      "data_model": {
+        "table": "prayer_notes",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "pk": true
+          },
+          {
+            "name": "user_id",
+            "type": "uuid",
+            "fk": "users.id",
+            "not_null": true
+          },
+          {
+            "name": "emotion_log_id",
+            "type": "uuid",
+            "fk": "user_emotion_logs.id",
+            "unique": true,
+            "not_null": true
+          },
+          {
+            "name": "emotion_id",
+            "type": "text",
+            "fk": "emotions.id",
+            "note": "denormalised for v2 history queries"
+          },
+          {
+            "name": "devotional_id",
+            "type": "uuid",
+            "fk": "devotionals.id"
+          },
+          {
+            "name": "prompt_id",
+            "type": "text",
+            "fk": "prayer_prompts.id",
+            "nullable": true
+          },
+          {
+            "name": "selected_option",
+            "type": "smallint",
+            "nullable": true,
+            "note": "1-4, or 0 = something else"
+          },
+          {
+            "name": "other_text",
+            "type": "text",
+            "nullable": true,
+            "max_length": 120
+          },
+          {
+            "name": "prayer_text",
+            "type": "text",
+            "nullable": true,
+            "max_length": 500
+          },
+          {
+            "name": "is_answered",
+            "type": "boolean",
+            "default": false,
+            "note": "Phase 2"
+          },
+          {
+            "name": "answered_at",
+            "type": "timestamptz",
+            "nullable": true,
+            "note": "Phase 2"
+          },
+          {
+            "name": "answered_note",
+            "type": "text",
+            "nullable": true,
+            "note": "Phase 2"
+          },
+          {
+            "name": "shared_with_group_id",
+            "type": "uuid",
+            "nullable": true,
+            "note": "Phase 2; null = private"
+          },
+          {
+            "name": "safeguarding_flagged",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "created_at",
+            "type": "timestamptz",
+            "default": "now()"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamptz",
+            "default": "now()"
+          }
+        ],
+        "rls": [
+          "SELECT/INSERT/UPDATE/DELETE: user_id = auth.uid() only",
+          "No admin read access to prayer_text; admin analytics use aggregated context_tags counts only",
+          "Group members cannot read unless shared_with_group_id matches AND user explicitly shared (Phase 2)"
+        ],
+        "encryption": "Consider pgsodium / column-level encryption on prayer_text before public launch",
+        "related_tables": [
+          {
+            "table": "prayer_prompts",
+            "columns": [
+              "id text pk (e.g. pp_anxiety_1)",
+              "emotion_id text fk emotions.id",
+              "question text",
+              "option_1..option_4 text",
+              "status text (draft|approved)",
+              "safeguarding_option smallint nullable (1-4) — option that triggers screen_5c"
+            ]
+          }
+        ]
+      },
+      "business_logic": [
+        "Open automatically after 'Mark as Read' on screen_5; emotion_log already created, streak already updated",
+        "Load one rotating prompt for the emotion (see emotion_prompt.rotation)",
+        "If no prompt option selected AND prayer_text empty → treat 'Amen' as skip; do not insert a row",
+        "Otherwise upsert prayer_notes on emotion_log_id (one note per log)",
+        "Skip / drag-dismiss → navigate to screen_6 with no write and no negative copy",
+        "Never include prayer notes in streak calculation, group check-in status or admin analytics text",
+        "Run safeguarding check on prayer_text before navigating (see safeguarding)",
+        "Navigate to screen_6; confirmation copy changes to 'Your prayer is with Him. Day {streak_count}' when a note was saved"
+      ],
+      "safeguarding": {
+        "trigger": "(a) crisis phrase match on prayer_text or other_text, OR (b) user selects a flagged option (prayer_prompts.safeguarding_option = true, e.g. Despair 'I can't see a way out')",
+        "behaviour": [
+          "Still save the note; never block or delete",
+          "Set safeguarding_flagged = true (no human review of content without consent)",
+          "Show gentle interstitial before screen_6 instead of the streak toast"
+        ],
+        "interstitial_copy": {
+          "title": "You're not carrying this alone",
+          "body": "God sees you, and so do people who can help right now.",
+          "primary_action": "Talk to someone now → Samaritans 116 123 (UK, free, 24/7)",
+          "secondary_action": "Text SHOUT to 85258",
+          "tertiary_action": "Continue",
+          "note": "Localise helplines by user region; verify numbers before launch"
+        },
+        "never": [
+          "Never notify group members or family",
+          "Never use clinical or alarmist language",
+          "Never gate the rest of the app behind the interstitial"
+        ],
+        "phrase_list": "Maintained in safeguarding_phrases table (admin-editable). Initial list to be written and reviewed by Yommi + pastoral advisor before launch.",
+        "interstitial_screen": "screen_5c",
+        "helplines_by_region": {
+          "GB": [
+            "Samaritans 116 123",
+            "Text SHOUT to 85258"
+          ],
+          "default": "Link to findahelpline.com"
+        },
+        "region_source": "users.region (ISO country code, set at onboarding, default GB)"
+      },
+      "copy_guidelines": {
+        "use": [
+          "Bring it to Him",
+          "Lord, today…",
+          "What's on your heart?",
+          "Amen",
+          "Not today",
+          "Where God met you"
+        ],
+        "avoid": [
+          "Journal entry",
+          "How intense",
+          "Trigger",
+          "Mood score",
+          "Track",
+          "You missed",
+          "Coping",
+          "How does that make you feel",
+          "Rate",
+          "On a scale"
+        ]
+      },
+      "navigation_input": {
+        "from": "screen_5",
+        "params": [
+          "emotion_log_id",
+          "emotion_id",
+          "devotional_id"
+        ],
+        "rule": "screen_5 'Mark as Read' creates user_emotion_logs row and passes its id; screen_5b must not create the log"
+      },
+      "offline": {
+        "behaviour": "Queue note in IndexedDB if offline; sync on reconnect; upsert on emotion_log_id so retries never duplicate",
+        "ui": "Save always succeeds instantly; show subtle 'Will sync when online' if queued"
+      },
+      "analytics_events": [
+        {
+          "event": "prayer_prompt_shown",
+          "props": [
+            "prompt_id",
+            "emotion_id"
+          ]
+        },
+        {
+          "event": "prayer_note_saved",
+          "props": [
+            "prompt_id",
+            "selected_option",
+            "has_prayer_text(bool)",
+            "has_other_text(bool)"
+          ]
+        },
+        {
+          "event": "prayer_note_skipped",
+          "props": [
+            "prompt_id"
+          ]
+        },
+        {
+          "rule": "Never send prayer_text or other_text to analytics"
+        }
+      ],
+      "prompt_rotation_data": {
+        "table": "prayer_prompt_views",
+        "columns": [
+          "user_id uuid fk users.id",
+          "prompt_id text fk prayer_prompts.id",
+          "shown_at timestamptz default now()"
+        ],
+        "rls": "user_id = auth.uid()",
+        "rule": "Insert a row whenever a prompt is shown (saved or skipped). Next prompt = approved prompt for emotion with oldest/no shown_at; never the most recent one."
+      },
+      "acceptance_criteria": [
+        "Sheet opens automatically after Mark as Read; streak already updated",
+        "Same emotion on consecutive days never shows the same prompt twice in a row",
+        "'Not today', drag-dismiss, or empty Amen writes no prayer_notes row",
+        "Saving twice for the same emotion_log_id updates, never duplicates",
+        "Selecting 'Something else' reveals a 120-char text input",
+        "Crisis phrase or safeguarding option shows screen_5c before screen_6; note is still saved",
+        "Another user (or admin) cannot read the note via API (RLS test)",
+        "Note written offline appears in history after reconnect"
+      ]
+    },
+    {
+      "id": "screen_5c",
+      "name": "Safeguarding Interstitial",
+      "description": "Gentle support screen shown after a Prayer Note that matched safeguarding rules",
+      "type": "full_screen_modal",
+      "detail_level": "medium",
+      "components": [
+        {
+          "id": "title",
+          "type": "header",
+          "content": "You're not carrying this alone"
+        },
+        {
+          "id": "body",
+          "type": "text",
+          "content": "God sees you, and so do people who can help right now."
+        },
+        {
+          "id": "primary",
+          "type": "button",
+          "label": "Call {helpline.primary}",
+          "action": "tel: link"
+        },
+        {
+          "id": "secondary",
+          "type": "button_text",
+          "label": "{helpline.secondary}",
+          "action": "sms: link"
+        },
+        {
+          "id": "continue",
+          "type": "button_text",
+          "label": "Continue",
+          "target_screen": "screen_6"
+        }
+      ],
+      "business_logic": [
+        "Never blocks the app; Continue always available",
+        "No notification to groups, family or admins",
+        "Log event 'safeguarding_shown' with no note content"
+      ]
+    },
+    {
+      "id": "screen_6",
+      "name": "Mark as Read Confirmation",
+      "description": "Toast/modal confirming emotion logged and streak updated",
+      "type": "confirmation",
+      "detail_level": "low",
+      "components": [
+        {
+          "id": "confirmation_modal",
+          "type": "modal",
+          "label": "Confirmation Toast/Modal",
+          "content": "✓ Logged! Your streak: Day {streak_count}",
+          "props": {
+            "animation": "slide_up",
+            "duration": "2-3 seconds",
+            "auto_dismiss": true
+          }
+        },
+        {
+          "id": "streak_display",
+          "type": "text",
+          "label": "Streak Counter",
+          "content": "🔥 {streak_count}",
+          "props": {
+            "fontSize": "32px",
+            "alignment": "center"
+          }
+        },
+        {
+          "id": "encouragement",
+          "type": "text",
+          "label": "Encouragement Message",
+          "content": "[Varies by streak - e.g., 'Keep it up!']",
+          "props": {
+            "fontSize": "14px",
+            "color": "#6B5F5A"
+          }
+        },
+        {
+          "id": "return_home_button",
+          "type": "button",
+          "label": "Return Home Button (if manual dismiss)",
+          "text": "Back Home",
+          "props": {
+            "margin_top": "12px"
+          },
+          "interaction": {
+            "trigger": "tap",
+            "action": "navigate",
+            "target_screen": "screen_4"
+          }
+        }
+      ],
+      "data_sources": [
+        {
+          "source": "users",
+          "query": "SELECT current_streak FROM users WHERE id = {user_id}",
+          "purpose": "Get updated streak count"
+        }
+      ],
+      "business_logic": [
+        "Reached from Screen 5b (save or skip); emotion log + streak already written on Screen 5",
+        "If a prayer note was saved, copy: 'Your prayer is with Him. Day {streak_count}'; if safeguarding flagged, show Screen 5b interstitial instead",
+        "Display confirmation with streak number",
+        "Auto-dismiss or allow manual return to home"
+      ]
+    },
+    {
+      "id": "screen_7",
+      "name": "Profile - Streak + Heatmap",
+      "description": "User views streak counter and 90-day heatmap",
+      "type": "profile_view",
+      "detail_level": "medium",
+      "components": [
+        {
+          "id": "header",
+          "type": "header",
+          "label": "Profile Header",
+          "content": "{user.name} + Settings icon",
+          "props": {
+            "fontSize": "24px",
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "id": "streak_card",
+          "type": "card",
+          "label": "Streak Card",
+          "content": "Streak: {current_streak} days, Last check-in: {last_emotion_logged_at}",
+          "props": {
+            "background": "#F3E9E4",
+            "padding": "16px",
+            "borderRadius": "8px",
+            "marginBottom": "24px"
+          }
+        },
+        {
+          "id": "heatmap",
+          "type": "grid_visual",
+          "label": "90-Day Emotion Heatmap",
+          "description": "Grid showing emotion logging frequency over 90 days",
+          "structure": {
+            "columns": 7,
+            "rows": 13,
+            "cell_size": "24px",
+            "gap": "4px"
+          },
+          "logic": {
+            "color_intensity": "based on emotion_log count per day",
+            "light": "#F3E9E4",
+            "dark": "#6E1A24",
+            "data_query": "SELECT COUNT(*) as logs, DATE(logged_at) as log_date FROM user_emotion_logs WHERE user_id = {user_id} AND logged_at >= DATE_SUB(NOW(), INTERVAL 90 DAY) GROUP BY DATE(logged_at)"
+          }
+        },
+        {
+          "id": "heatmap_legend",
+          "type": "legend",
+          "label": "Heatmap Legend",
+          "items": [
+            "No logs",
+            "1-2 logs",
+            "3+ logs"
+          ],
+          "props": {
+            "fontSize": "12px",
+            "color": "#6B5F5A"
+          }
+        },
+        {
+          "id": "recent_activity",
+          "type": "list",
+          "label": "Recent Activity",
+          "content": "Last 5 emotion logs with date + emotion name",
+          "props": {
+            "max_items": 5
+          },
+          "note": "Show 🕊 marker on entries with a prayer note; tap → screen_7b (Phase 2)"
+        },
+        {
+          "id": "motivational_text",
+          "type": "text",
+          "label": "Motivational Message",
+          "content": "[Varies based on streak]",
+          "props": {
+            "fontSize": "14px",
+            "color": "#6B5F5A",
+            "alignment": "center"
+          }
+        }
+      ],
+      "data_sources": [
+        {
+          "source": "users",
+          "query": "SELECT current_streak, last_emotion_logged_at FROM users WHERE id = {user_id}"
+        },
+        {
+          "source": "user_emotion_logs",
+          "query": "SELECT emotion_id, logged_at FROM user_emotion_logs WHERE user_id = {user_id} AND logged_at >= DATE_SUB(NOW(), INTERVAL 90 DAY) ORDER BY logged_at DESC"
+        }
+      ],
+      "business_logic": [
+        "Calculate streak from last_emotion_logged_at",
+        "Render heatmap grid with color intensity based on log frequency per day",
+        "Show last 5 emotions logged",
+        "Display motivational message based on streak length",
+        "Mark recent_activity entries that have a prayer note (Phase 2 link to screen_7b)"
+      ]
+    },
+    {
+      "id": "screen_7b",
+      "name": "Where God Met You (Prayer History)",
+      "description": "Phase 2. Testimony-style timeline of prayer notes, not a mood chart.",
+      "type": "list_view",
+      "detail_level": "low",
+      "components": [
+        {
+          "id": "header",
+          "type": "header",
+          "label": "Header",
+          "content": "Where God met you"
+        },
+        {
+          "id": "filter_chips",
+          "type": "chip_group",
+          "label": "Filter",
+          "options": [
+            "All",
+            "Answered",
+            "Still praying"
+          ]
+        },
+        {
+          "id": "timeline",
+          "type": "card_list",
+          "label": "Prayer Timeline",
+          "fields": [
+            "created_at (e.g., 'Tue 13 Oct')",
+            "emotion.name",
+            "devotional.verse_reference",
+            "prayer_text (truncated 2 lines)",
+            "is_answered badge ('Answered 🙌')"
+          ],
+          "interaction": {
+            "trigger": "tap",
+            "action": "expand_card"
+          }
+        },
+        {
+          "id": "mark_answered",
+          "type": "button",
+          "label": "Mark as Answered",
+          "description": "On expanded card; optional answered_note: 'How did He answer?'"
+        },
+        {
+          "id": "share_to_group",
+          "type": "button",
+          "label": "Share with group",
+          "description": "Per-entry, explicit, with confirmation modal. Shares to group highs/lows feed."
+        },
+        {
+          "id": "delete_note",
+          "type": "button",
+          "label": "Delete",
+          "style": "destructive",
+          "confirmation_modal": true
+        }
+      ],
+      "data_sources": [
+        {
+          "source": "prayer_notes",
+          "query": "SELECT pn.*, e.name, d.verse_reference FROM prayer_notes pn JOIN emotions e ON e.id = pn.emotion_id LEFT JOIN devotionals d ON d.id = pn.devotional_id WHERE pn.user_id = {user_id} ORDER BY pn.created_at DESC"
+        }
+      ],
+      "business_logic": [
+        "No charts, scores or trend lines; chronological testimony only",
+        "Optional 'On this day' resurfacing: show a past answered prayer when the user selects the same emotion again (Phase 2+)"
+      ]
+    },
+    {
+      "id": "screen_8",
+      "name": "Journal - List",
+      "description": "All of the user's sermon, study and personal notes",
+      "type": "list_view",
+      "detail_level": "medium",
+      "release": "v1",
+      "components": [
+        {
+          "id": "header",
+          "type": "header",
+          "content": "Journal"
+        },
+        {
+          "id": "new_button",
+          "type": "fab",
+          "label": "+ New note",
+          "target_screen": "screen_8b"
+        },
+        {
+          "id": "church_mode_button",
+          "type": "button",
+          "label": "Church mode",
+          "target_screen": "screen_8b",
+          "params": {
+            "church_mode": true,
+            "entry_type": "sermon"
+          }
+        },
+        {
+          "id": "filter_chips",
+          "type": "chip_group",
+          "options": [
+            "All",
+            "Sermon",
+            "Bible study",
+            "Personal"
+          ]
+        },
+        {
+          "id": "entry_list",
+          "type": "card_list",
+          "fields": [
+            "title",
+            "entry_date",
+            "entry_type",
+            "speaker_or_church (if set)",
+            "first verse reference",
+            "first 2 lines of body"
+          ],
+          "interaction": {
+            "trigger": "tap",
+            "target_screen": "screen_8b"
+          }
+        },
+        {
+          "id": "empty_state",
+          "type": "text",
+          "content": "Take notes at church or while you study the Word. Only you can see them."
+        }
+      ],
+      "data_sources": [
+        {
+          "source": "journal_entries",
+          "query": "SELECT * FROM journal_entries WHERE user_id = auth.uid() AND deleted_at IS NULL ORDER BY entry_date DESC, updated_at DESC"
+        }
+      ]
+    },
+    {
+      "id": "screen_8b",
+      "name": "Journal - Editor",
+      "description": "Create/edit a note; supports church mode and verse linking",
+      "type": "editor",
+      "detail_level": "high",
+      "release": "v1",
+      "components": [
+        {
+          "id": "title_input",
+          "type": "input_text",
+          "placeholder": "Title (optional)",
+          "default": "'{entry_type} · {date}' if left empty"
+        },
+        {
+          "id": "meta_row",
+          "type": "inline_fields",
+          "fields": [
+            {
+              "name": "entry_type",
+              "type": "segmented",
+              "options": [
+                "Sermon",
+                "Bible study",
+                "Personal"
+              ]
+            },
+            {
+              "name": "entry_date",
+              "type": "date",
+              "default": "today"
+            },
+            {
+              "name": "speaker_or_church",
+              "type": "input_text",
+              "optional": true,
+              "show_if": "entry_type == Sermon"
+            }
+          ]
+        },
+        {
+          "id": "body",
+          "type": "rich_textarea",
+          "features": [
+            "bold",
+            "bullet list",
+            "heading"
+          ],
+          "placeholder": "Start writing…",
+          "autosave": "debounced 1s + on blur + on app background"
+        },
+        {
+          "id": "verse_links",
+          "type": "inline_detection",
+          "rule": "Detect references like 'John 3:16', 'Jn 3:16-18', 'Ps 23', '1 Cor 13:4-7' as the user types; render as tappable chips",
+          "interaction": {
+            "trigger": "tap",
+            "action": "open screen_8c bottom sheet"
+          }
+        },
+        {
+          "id": "verse_list",
+          "type": "chip_list",
+          "label": "Verses in this note",
+          "content": "{detected_references}"
+        },
+        {
+          "id": "church_mode_toggle",
+          "type": "toggle",
+          "label": "Church mode"
+        },
+        {
+          "id": "delete",
+          "type": "button_text",
+          "style": "destructive",
+          "confirmation_modal": true
+        }
+      ],
+      "church_mode": {
+        "visual": "Dark theme (Espresso Grey #23201F bg, paper text), body font 20px, minimal chrome, brightness-friendly",
+        "behaviour": [
+          "Keep screen awake (Screen Wake Lock API; graceful no-op if unsupported)",
+          "Suppress all in-app toasts, banners and prompts while active",
+          "Quick-capture: opens straight into body with cursor ready, one tap from Journal list",
+          "Fully offline; saves locally first"
+        ],
+        "limitation": "A PWA cannot silence OS-level notifications; show one-time tip: 'Turn on Do Not Disturb for a quieter service'",
+        "exit": "Toggle off or leave screen; remember last-used state per user"
+      },
+      "offline": {
+        "behaviour": "Local-first: write to IndexedDB on every autosave, sync to Supabase when online; last-write-wins on updated_at"
+      },
+      "data_model": {
+        "table": "journal_entries",
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "pk": true
+          },
+          {
+            "name": "user_id",
+            "type": "uuid",
+            "fk": "users.id",
+            "not_null": true
+          },
+          {
+            "name": "entry_type",
+            "type": "text",
+            "check": "sermon|study|personal"
+          },
+          {
+            "name": "title",
+            "type": "text",
+            "nullable": true
+          },
+          {
+            "name": "entry_date",
+            "type": "date",
+            "default": "current_date"
+          },
+          {
+            "name": "speaker_or_church",
+            "type": "text",
+            "nullable": true
+          },
+          {
+            "name": "body",
+            "type": "text",
+            "note": "Markdown subset"
+          },
+          {
+            "name": "verse_refs",
+            "type": "text[]",
+            "default": "{}",
+            "note": "Normalised refs, e.g. 'JHN 3:16-18'; derived on save"
+          },
+          {
+            "name": "prayer_note_id",
+            "type": "uuid",
+            "fk": "prayer_notes.id",
+            "nullable": true,
+            "note": "Reserved for v3 link; unused in v1"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamptz",
+            "default": "now()"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamptz",
+            "default": "now()"
+          },
+          {
+            "name": "deleted_at",
+            "type": "timestamptz",
+            "nullable": true,
+            "note": "Soft delete; hard delete after 30 days"
+          }
+        ],
+        "rls": [
+          "All operations: user_id = auth.uid() only",
+          "No admin access to body"
+        ]
+      },
+      "acceptance_criteria": [
+        "Typing 'John 3:16' turns it into a tappable chip within 1s",
+        "Tapping a chip shows WEB verse text offline-capable (cached after first load)",
+        "Killing the app mid-typing loses no more than 1s of text",
+        "Church mode keeps the screen awake on supported browsers and hides all in-app toasts",
+        "Note created offline syncs once online with no duplicate",
+        "Another user cannot read an entry via API (RLS test)"
+      ]
+    },
+    {
+      "id": "screen_8c",
+      "name": "Verse Preview",
+      "description": "Bottom sheet showing WEB text for a tapped reference",
+      "type": "bottom_sheet",
+      "detail_level": "medium",
+      "release": "v1",
+      "components": [
+        {
+          "id": "reference",
+          "type": "header",
+          "content": "{verse_reference} (WEB)"
+        },
+        {
+          "id": "verse_text",
+          "type": "text_body",
+          "content": "{verse_text}"
+        },
+        {
+          "id": "insert_button",
+          "type": "button_text",
+          "label": "Insert verse text into note"
+        },
+        {
+          "id": "close",
+          "type": "button_text",
+          "label": "Close"
+        }
+      ],
+      "data_sources": [
+        {
+          "source": "bible_verses",
+          "query": "SELECT text FROM bible_verses WHERE book = {book} AND chapter = {ch} AND verse BETWEEN {v1} AND {v2} AND translation = 'WEB' ORDER BY verse"
+        }
+      ],
+      "business_logic": [
+        "Invalid reference (e.g. John 99:1) shows 'Reference not found' and leaves the text as plain text",
+        "Max 30 verses per preview; longer ranges show first 30 + 'Open full passage' (v2)"
+      ]
+    },
+    {
+      "id": "screen_9_privacy",
+      "name": "Settings - Privacy & Data",
+      "description": "Consent, export and deletion for prayer notes and journal (UK GDPR special-category data)",
+      "type": "settings",
+      "detail_level": "medium",
+      "release": "v1",
+      "components": [
+        {
+          "id": "consent_status",
+          "type": "text",
+          "content": "You agreed to store your prayer notes and journal on {consent_date}"
+        },
+        {
+          "id": "export_button",
+          "type": "button",
+          "label": "Download my notes",
+          "action": "Generate JSON + plain-text export of prayer_notes and journal_entries; deliver as file download"
+        },
+        {
+          "id": "delete_notes_button",
+          "type": "button",
+          "style": "destructive",
+          "label": "Delete all my notes",
+          "confirmation_modal": true
+        },
+        {
+          "id": "delete_account_button",
+          "type": "button",
+          "style": "destructive",
+          "label": "Delete my account",
+          "confirmation_modal": true
+        },
+        {
+          "id": "region_select",
+          "type": "dropdown",
+          "label": "Country",
+          "purpose": "Helpline localisation"
+        }
+      ],
+      "business_logic": [
+        "Delete = hard delete within 30 days (soft delete immediately)",
+        "Export includes everything the user wrote, nothing else"
+      ]
+    },
+    {
+      "id": "screen_1_group_hub",
+      "name": "Group Hub - Home Tab Addition",
+      "description": "Dashboard showing user's groups",
+      "type": "list_view",
+      "detail_level": "low",
+      "components": [
+        {
+          "id": "header",
+          "type": "header",
+          "label": "Header",
+          "content": "Your Groups + Create button"
+        },
+        {
+          "id": "group_cards",
+          "type": "card_list",
+          "label": "Group Cards",
+          "fields": [
+            "group.name",
+            "member_count",
+            "group_streak",
+            "check_in_prompt_if_not_done_today"
+          ]
+        },
+        {
+          "id": "create_group_button",
+          "type": "button",
+          "label": "Create New Group",
+          "text": "+ Create Group",
+          "interaction": {
+            "target_screen": "screen_2_create_group"
+          }
+        }
+      ]
+    },
+    {
+      "id": "screen_2_create_group",
+      "name": "Create Group",
+      "description": "Form to create new group",
+      "type": "form",
+      "detail_level": "low",
+      "components": [
+        {
+          "id": "group_name_input",
+          "type": "input_text",
+          "label": "Group Name (required)"
+        },
+        {
+          "id": "lifespan_toggle",
+          "type": "toggle",
+          "label": "Permanent or Temporary?",
+          "options": [
+            "Permanent",
+            "Temporary"
+          ]
+        },
+        {
+          "id": "sunset_date_picker",
+          "type": "date_picker",
+          "label": "End Date (if temporary)",
+          "conditional": "show if Temporary selected"
+        },
+        {
+          "id": "devotion_cadence",
+          "type": "radio_group",
+          "label": "Devotion Cadence",
+          "options": [
+            "Daily",
+            "Weekly",
+            "Ad-hoc"
+          ]
+        },
+        {
+          "id": "create_button",
+          "type": "button",
+          "label": "Create",
+          "interaction": {
+            "action": "create_group",
+            "target_screen": "screen_3_invite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "screen_3_invite",
+      "name": "Invite Members",
+      "description": "Invite members to group via link or username search",
+      "type": "form",
+      "detail_level": "low",
+      "components": [
+        {
+          "id": "tab_invite_link",
+          "type": "tab",
+          "label": "Invite Link"
+        },
+        {
+          "id": "invite_link_display",
+          "type": "text_input_readonly",
+          "label": "Shareable Link",
+          "action": "Copy"
+        },
+        {
+          "id": "expire_toggle",
+          "type": "toggle",
+          "label": "Expire in 7 days?"
+        },
+        {
+          "id": "one_time_toggle",
+          "type": "toggle",
+          "label": "One-time use only?"
+        },
+        {
+          "id": "tab_search",
+          "type": "tab",
+          "label": "Search Username"
+        },
+        {
+          "id": "username_search",
+          "type": "input_search",
+          "label": "Find by username",
+          "autocomplete": true
+        },
+        {
+          "id": "results_list",
+          "type": "list",
+          "label": "Search Results"
+        },
+        {
+          "id": "added_members_list",
+          "type": "list",
+          "label": "Added Members"
+        },
+        {
+          "id": "done_button",
+          "type": "button",
+          "label": "Done",
+          "interaction": {
+            "target_screen": "screen_4_group_view"
+          }
+        }
+      ]
+    },
+    {
+      "id": "screen_4_group_view",
+      "name": "Group View - Details",
+      "description": "Group dashboard showing members, check-in status, streak",
+      "type": "dashboard",
+      "detail_level": "low",
+      "components": [
+        {
+          "id": "members_section",
+          "type": "list",
+          "label": "Members",
+          "fields": [
+            "name",
+            "joined_at"
+          ]
+        },
+        {
+          "id": "invite_more_button",
+          "type": "button",
+          "label": "Invite More",
+          "interaction": {
+            "target_screen": "screen_3_invite"
+          }
+        },
+        {
+          "id": "checkin_status",
+          "type": "progress_bar",
+          "label": "Today's Check-in Status",
+          "content": "X of Y checked in",
+          "fields": [
+            "member_names_checked_in"
+          ]
+        },
+        {
+          "id": "group_streak",
+          "type": "stat_card",
+          "label": "Group Streak",
+          "content": "🔥 {group_streak} days",
+          "note": "Breaks if <50% check in"
+        },
+        {
+          "id": "highs_lows_feed",
+          "type": "list",
+          "label": "Today's Highs/Lows (optional)",
+          "fields": [
+            "user.name",
+            "highs_lows_text"
+          ]
+        },
+        {
+          "id": "checkin_button",
+          "type": "button",
+          "label": "Check In for Today",
+          "position": "sticky_bottom",
+          "interaction": {
+            "target_screen": "screen_5_checkin"
+          }
+        }
+      ]
+    },
+    {
+      "id": "screen_5_checkin",
+      "name": "Group Check-In",
+      "description": "Daily check-in modal",
+      "type": "modal_form",
+      "detail_level": "low",
+      "components": [
+        {
+          "id": "header",
+          "type": "text",
+          "label": "Header",
+          "content": "Check in to {group.name}"
+        },
+        {
+          "id": "confirmation_message",
+          "type": "text",
+          "label": "Message",
+          "content": "You're here! 👋"
+        },
+        {
+          "id": "highs_lows_textarea",
+          "type": "textarea",
+          "label": "Share highs/lows today? (optional)",
+          "placeholder": "What's on your heart?"
+        },
+        {
+          "id": "checkin_button",
+          "type": "button",
+          "label": "Check In",
+          "interaction": {
+            "action": "submit",
+            "target_screen": "screen_4_group_view"
+          }
+        },
+        {
+          "id": "skip_button",
+          "type": "button",
+          "label": "Skip for now"
+        }
+      ]
+    },
+    {
+      "id": "screen_6_group_settings",
+      "name": "Group Settings",
+      "description": "Manage group (edit, leave, delete)",
+      "type": "settings",
+      "detail_level": "low",
+      "components": [
+        {
+          "id": "group_info",
+          "type": "text",
+          "label": "Display",
+          "fields": [
+            "name",
+            "created_date",
+            "member_count"
+          ]
+        },
+        {
+          "id": "edit_name",
+          "type": "input_text",
+          "label": "Edit Group Name (admin only)"
+        },
+        {
+          "id": "view_invite_link",
+          "type": "button",
+          "label": "View Invite Link"
+        },
+        {
+          "id": "leave_button",
+          "type": "button",
+          "label": "Leave Group",
+          "style": "destructive"
+        },
+        {
+          "id": "delete_button",
+          "type": "button",
+          "label": "Delete Group (admin only)",
+          "style": "destructive",
+          "confirmation_modal": true
+        }
+      ]
+    },
+    {
+      "id": "screen_1_admin_home",
+      "name": "Admin Dashboard - Home",
+      "description": "Admin overview and quick access",
+      "type": "dashboard",
+      "detail_level": "low",
+      "components": [
+        {
+          "id": "stat_card_drafts",
+          "type": "stat_card",
+          "label": "Drafts Pending",
+          "content": "{draft_count}",
+          "alert": "if > 0"
+        },
+        {
+          "id": "stat_card_published",
+          "type": "stat_card",
+          "label": "Published Devotionals",
+          "content": "{published_count}"
+        },
+        {
+          "id": "stat_card_sources",
+          "type": "stat_card",
+          "label": "Approved Sources",
+          "content": "{approved_sources_count}"
+        },
+        {
+          "id": "stat_card_users",
+          "type": "stat_card",
+          "label": "Active Users",
+          "content": "{active_users_count}"
+        },
+        {
+          "id": "nav_menu",
+          "type": "navigation_menu",
+          "label": "Admin Navigation",
+          "items": [
+            {
+              "label": "Drafts Queue",
+              "target": "screen_2_drafts"
+            },
+            {
+              "label": "Source Library",
+              "target": "screen_4_sources"
+            },
+            {
+              "label": "Users & Groups",
+              "target": "screen_6_users"
+            },
+            {
+              "label": "Analytics",
+              "target": "screen_7_analytics"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "screen_2_drafts",
+      "name": "Devotional Queue - Drafts",
+      "description": "List of pending devotionals for approval",
+      "type": "list_view",
+      "detail_level": "low",
+      "components": [
+        {
+          "id": "filter_emotion",
+          "type": "dropdown",
+          "label": "Filter by Emotion"
+        },
+        {
+          "id": "devotional_list",
+          "type": "table",
+          "label": "Pending Devotionals",
+          "columns": [
+            "emotion",
+            "core_truth_preview",
+            "source",
+            "generated_by_akowe",
+            "actions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "screen_3_editor",
+      "name": "Devotional Editor - Review/Approve",
+      "description": "Detail view of draft devotional with approval controls",
+      "type": "editor",
+      "detail_level": "low",
+      "components": [
+        {
+          "id": "verse_reference",
+          "type": "text",
+          "label": "Verse Reference"
+        },
+        {
+          "id": "core_truth",
+          "type": "text",
+          "label": "Core Truth"
+        },
+        {
+          "id": "devotional_text",
+          "type": "text",
+          "label": "Devotional Text"
+        },
+        {
+          "id": "action_step",
+          "type": "text",
+          "label": "Action Step"
+        },
+        {
+          "id": "source_attribution",
+          "type": "text",
+          "label": "Source Attribution"
+        },
+        {
+          "id": "approve_button",
+          "type": "button",
+          "label": "Approve & Publish",
+          "style": "primary"
+        },
+        {
+          "id": "request_edits_button",
+          "type": "button",
+          "label": "Request Edits (Phase 2)"
+        },
+        {
+          "id": "reject_button",
+          "type": "button",
+          "label": "Reject",
+          "style": "destructive"
+        }
+      ]
+    },
+    {
+      "id": "screen_4_sources",
+      "name": "Source Library - Manage",
+      "description": "Manage approved and pending sources",
+      "type": "list_view",
+      "detail_level": "low",
+      "components": [
+        {
+          "id": "tab_approved",
+          "type": "tab",
+          "label": "Approved"
+        },
+        {
+          "id": "tab_pending",
+          "type": "tab",
+          "label": "Pending Review"
+        },
+        {
+          "id": "tab_all",
+          "type": "tab",
+          "label": "All"
+        },
+        {
+          "id": "source_table",
+          "type": "table",
+          "label": "Sources",
+          "columns": [
+            "title",
+            "author",
+            "type",
+            "status",
+            "date_added",
+            "actions"
+          ]
+        },
+        {
+          "id": "add_source_button",
+          "type": "button",
+          "label": "+ Add Source",
+          "interaction": {
+            "target_screen": "screen_5_add_source"
+          }
+        }
+      ]
+    },
+    {
+      "id": "screen_5_add_source",
+      "name": "Source Details - Add/Edit",
+      "description": "Form to add or edit source",
+      "type": "form",
+      "detail_level": "low",
+      "components": [
+        {
+          "id": "title_input",
+          "type": "input_text",
+          "label": "Title (required)"
+        },
+        {
+          "id": "author_input",
+          "type": "input_text",
+          "label": "Author"
+        },
+        {
+          "id": "type_select",
+          "type": "dropdown",
+          "label": "Type",
+          "options": [
+            "Book",
+            "Sermon",
+            "Article",
+            "Video"
+          ]
+        },
+        {
+          "id": "source_url",
+          "type": "input_text",
+          "label": "Source URL (optional)"
+        },
+        {
+          "id": "content_textarea",
+          "type": "textarea",
+          "label": "Content"
+        },
+        {
+          "id": "status_radio",
+          "type": "radio_group",
+          "label": "Status",
+          "options": [
+            "Not Approved",
+            "Approved"
+          ]
+        },
+        {
+          "id": "notes_textarea",
+          "type": "textarea",
+          "label": "Notes (internal)"
+        },
+        {
+          "id": "save_button",
+          "type": "button",
+          "label": "Save"
+        }
+      ]
+    },
+    {
+      "id": "screen_6_users",
+      "name": "Users & Groups - Overview",
+      "description": "Monitor users and groups",
+      "type": "dashboard",
+      "detail_level": "low",
+      "components": [
+        {
+          "id": "tab_users",
+          "type": "tab",
+          "label": "Users"
+        },
+        {
+          "id": "users_table",
+          "type": "table",
+          "label": "Users Table",
+          "columns": [
+            "name",
+            "email",
+            "join_date",
+            "current_streak",
+            "group_count",
+            "actions"
+          ]
+        },
+        {
+          "id": "tab_groups",
+          "type": "tab",
+          "label": "Groups"
+        },
+        {
+          "id": "groups_table",
+          "type": "table",
+          "label": "Groups Table",
+          "columns": [
+            "name",
+            "creator",
+            "member_count",
+            "lifespan",
+            "current_streak",
+            "created_date",
+            "actions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "screen_7_analytics",
+      "name": "Analytics - Basic Stats",
+      "description": "System metrics and trends",
+      "type": "dashboard",
+      "detail_level": "low",
+      "components": [
+        {
+          "id": "date_range_picker",
+          "type": "date_range_input",
+          "label": "Date Range",
+          "default": "Last 30 days"
+        },
+        {
+          "id": "metric_total_users",
+          "type": "stat_card",
+          "label": "Total Users"
+        },
+        {
+          "id": "metric_active_week",
+          "type": "stat_card",
+          "label": "Active This Week"
+        },
+        {
+          "id": "metric_devotionals",
+          "type": "stat_card",
+          "label": "Total Devotionals Published"
+        },
+        {
+          "id": "metric_avg_streak",
+          "type": "stat_card",
+          "label": "Avg Streak Length"
+        },
+        {
+          "id": "metric_groups",
+          "type": "stat_card",
+          "label": "Groups Created"
+        },
+        {
+          "id": "metric_top_emotion",
+          "type": "stat_card",
+          "label": "Most Logged Emotion"
+        },
+        {
+          "id": "chart_active_users",
+          "type": "chart_line",
+          "label": "Daily Active Users",
+          "optional": true
+        },
+        {
+          "id": "chart_emotions",
+          "type": "chart_bar",
+          "label": "Emotions Logged Per Day",
+          "optional": true
+        }
+      ]
+    }
+  ]
+}
