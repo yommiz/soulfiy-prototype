@@ -3,7 +3,7 @@
     "version": "1.3",
     "phase": "Phase 1 MVP",
     "description": "Screen structure for emotion-driven Bible devotional app",
-    "note": "Emotion Bubble screen (Screen 4) is heavily detailed for design focus. Group and admin screens have basic structure. Expand as needed. v1.1: added Prayer Note (screen_5b, MVP) and Where God Met You (screen_7b, Phase 2). Emotion bubbles are text-only (no emoji/icon field). v1.2: Journal (screen_8/8b/8c, v1), safeguarding interstitial (5c), privacy screen (9); Prayer Note offline/analytics/rotation/acceptance criteria. v1.3: emotion taxonomy replaced with 28 canonical ids (see BRD.md v1.3); bubble grid updated; new colours are provisional until the brand palette is applied. Business rules live in BRD.md. Brand palette applied (v1.3 patch): 28 emotion bubbles mapped to palette tones (paper, clay, burgundy, warm brown) to match soulfiy-prototype.html; greys derived from charcoal and clay. Palette variants B/C still to be tested.",
+    "note": "Emotion Bubble screen (Screen 4) is heavily detailed for design focus. Group and admin screens have basic structure. Expand as needed. v1.1: added Prayer Note (screen_5b, MVP) and Where God Met You (screen_7b, Phase 2). Emotion bubbles are text-only (no emoji/icon field). v1.2: Journal (screen_8/8b/8c, v1), safeguarding interstitial (5c), privacy screen (9); Prayer Note offline/analytics/rotation/acceptance criteria. v1.3: emotion taxonomy replaced with 28 canonical ids (see BRD.md v1.3); bubble grid updated; new colours are provisional until the brand palette is applied. Business rules live in BRD.md. Brand palette applied (v1.3 patch 2, tester feedback): every bubble has one earthy base (clay #B8876E, ink text) and a streak colour for its energy x pleasantness quadrant (HP amber, HU burgundy, LP paper, LU charcoal). Quadrant per emotion is in each emotion's quadrant field. Greys derived from charcoal and clay.",
     "prayer_note_design_principles": [
       "Response to the Word, never a gate before it",
       "Prayer language, never clinical language (no 'triggers', 'intensity', 'coping', 'mood score')",
@@ -88,196 +88,280 @@
               "name": "Anxiety",
               "category": "negative",
               "color_primary": "#B8876E",
-              "color_secondary": "#F3E9E4"
+              "color_secondary": "#F2E3E5",
+              "streak_color": "#6E1A24",
+              "quadrant": "HU",
+              "energy_pleasantness": "High energy, unpleasant"
             },
             {
               "id": "emotion_fear",
               "name": "Fear",
               "category": "negative",
-              "color_primary": "#6E1A24",
-              "color_secondary": "#F2E3E5"
+              "color_primary": "#B8876E",
+              "color_secondary": "#F2E3E5",
+              "streak_color": "#6E1A24",
+              "quadrant": "HU",
+              "energy_pleasantness": "High energy, unpleasant"
             },
             {
               "id": "emotion_sadness",
               "name": "Sadness",
               "category": "negative",
               "color_primary": "#B8876E",
-              "color_secondary": "#F3E9E4"
+              "color_secondary": "#E7E5E3",
+              "streak_color": "#2B2927",
+              "quadrant": "LU",
+              "energy_pleasantness": "Low energy, unpleasant"
             },
             {
               "id": "emotion_grief",
               "name": "Grief",
               "category": "negative",
               "color_primary": "#B8876E",
-              "color_secondary": "#F3E9E4"
+              "color_secondary": "#E7E5E3",
+              "streak_color": "#2B2927",
+              "quadrant": "LU",
+              "energy_pleasantness": "Low energy, unpleasant"
             },
             {
               "id": "emotion_anger",
               "name": "Anger",
               "category": "negative",
-              "color_primary": "#6E1A24",
-              "color_secondary": "#F2E3E5"
+              "color_primary": "#B8876E",
+              "color_secondary": "#F2E3E5",
+              "streak_color": "#6E1A24",
+              "quadrant": "HU",
+              "energy_pleasantness": "High energy, unpleasant"
             },
             {
               "id": "emotion_frustration",
               "name": "Frustration",
               "category": "negative",
-              "color_primary": "#6E1A24",
-              "color_secondary": "#F2E3E5"
+              "color_primary": "#B8876E",
+              "color_secondary": "#F2E3E5",
+              "streak_color": "#6E1A24",
+              "quadrant": "HU",
+              "energy_pleasantness": "High energy, unpleasant"
             },
             {
               "id": "emotion_loneliness",
               "name": "Loneliness",
               "category": "negative",
               "color_primary": "#B8876E",
-              "color_secondary": "#F3E9E4"
+              "color_secondary": "#E7E5E3",
+              "streak_color": "#2B2927",
+              "quadrant": "LU",
+              "energy_pleasantness": "Low energy, unpleasant"
             },
             {
               "id": "emotion_betrayal",
               "name": "Betrayal",
               "category": "negative",
-              "color_primary": "#6E1A24",
-              "color_secondary": "#F2E3E5"
+              "color_primary": "#B8876E",
+              "color_secondary": "#F2E3E5",
+              "streak_color": "#6E1A24",
+              "quadrant": "HU",
+              "energy_pleasantness": "High energy, unpleasant"
             },
             {
               "id": "emotion_apathy",
               "name": "Apathy",
               "category": "negative",
-              "color_primary": "#785C52",
-              "color_secondary": "#EEE8E5"
+              "color_primary": "#B8876E",
+              "color_secondary": "#E7E5E3",
+              "streak_color": "#2B2927",
+              "quadrant": "LU",
+              "energy_pleasantness": "Low energy, unpleasant"
             },
             {
               "id": "emotion_emptiness",
               "name": "Emptiness",
               "category": "negative",
-              "color_primary": "#785C52",
-              "color_secondary": "#EEE8E5"
+              "color_primary": "#B8876E",
+              "color_secondary": "#E7E5E3",
+              "streak_color": "#2B2927",
+              "quadrant": "LU",
+              "energy_pleasantness": "Low energy, unpleasant"
             },
             {
               "id": "emotion_despair",
               "name": "Despair",
               "category": "negative",
               "color_primary": "#B8876E",
-              "color_secondary": "#F3E9E4"
+              "color_secondary": "#E7E5E3",
+              "streak_color": "#2B2927",
+              "quadrant": "LU",
+              "energy_pleasantness": "Low energy, unpleasant"
             },
             {
               "id": "emotion_guilt",
               "name": "Guilt",
               "category": "negative",
-              "color_primary": "#6E1A24",
-              "color_secondary": "#F2E3E5"
+              "color_primary": "#B8876E",
+              "color_secondary": "#E7E5E3",
+              "streak_color": "#2B2927",
+              "quadrant": "LU",
+              "energy_pleasantness": "Low energy, unpleasant"
             },
             {
               "id": "emotion_shame",
               "name": "Shame",
               "category": "negative",
-              "color_primary": "#6E1A24",
-              "color_secondary": "#F2E3E5"
+              "color_primary": "#B8876E",
+              "color_secondary": "#E7E5E3",
+              "streak_color": "#2B2927",
+              "quadrant": "LU",
+              "energy_pleasantness": "Low energy, unpleasant"
             },
             {
               "id": "emotion_gratitude",
               "name": "Gratitude",
               "category": "positive",
-              "color_primary": "#F9F8F6",
-              "color_secondary": "#F3EFEC"
+              "color_primary": "#B8876E",
+              "color_secondary": "#F3EFEC",
+              "streak_color": "#F9F8F6",
+              "quadrant": "LP",
+              "energy_pleasantness": "Low energy, pleasant"
             },
             {
               "id": "emotion_joy",
               "name": "Joy",
               "category": "positive",
-              "color_primary": "#F9F8F6",
-              "color_secondary": "#F3EFEC"
+              "color_primary": "#B8876E",
+              "color_secondary": "#FBE6DC",
+              "streak_color": "#E65F2B",
+              "quadrant": "HP",
+              "energy_pleasantness": "High energy, pleasant"
             },
             {
               "id": "emotion_peace",
               "name": "Peace",
               "category": "positive",
-              "color_primary": "#F9F8F6",
-              "color_secondary": "#F3EFEC"
+              "color_primary": "#B8876E",
+              "color_secondary": "#F3EFEC",
+              "streak_color": "#F9F8F6",
+              "quadrant": "LP",
+              "energy_pleasantness": "Low energy, pleasant"
             },
             {
               "id": "emotion_awe",
               "name": "Awe",
               "category": "positive",
-              "color_primary": "#F9F8F6",
-              "color_secondary": "#F3EFEC"
+              "color_primary": "#B8876E",
+              "color_secondary": "#FBE6DC",
+              "streak_color": "#E65F2B",
+              "quadrant": "HP",
+              "energy_pleasantness": "High energy, pleasant"
             },
             {
               "id": "emotion_hope",
               "name": "Hope",
               "category": "positive",
-              "color_primary": "#F9F8F6",
-              "color_secondary": "#F3EFEC"
+              "color_primary": "#B8876E",
+              "color_secondary": "#FBE6DC",
+              "streak_color": "#E65F2B",
+              "quadrant": "HP",
+              "energy_pleasantness": "High energy, pleasant"
             },
             {
               "id": "emotion_yearning",
               "name": "Yearning",
               "category": "modern",
-              "color_primary": "#F9F8F6",
-              "color_secondary": "#F3EFEC"
+              "color_primary": "#B8876E",
+              "color_secondary": "#E7E5E3",
+              "streak_color": "#2B2927",
+              "quadrant": "LU",
+              "energy_pleasantness": "Low energy, unpleasant"
             },
             {
               "id": "emotion_need_guidance",
               "name": "Need Guidance",
               "category": "modern",
-              "color_primary": "#785C52",
-              "color_secondary": "#EEE8E5"
+              "color_primary": "#B8876E",
+              "color_secondary": "#E7E5E3",
+              "streak_color": "#2B2927",
+              "quadrant": "LU",
+              "energy_pleasantness": "Low energy, unpleasant"
             },
             {
               "id": "emotion_fomo",
               "name": "FOMO",
               "category": "modern",
-              "color_primary": "#785C52",
-              "color_secondary": "#EEE8E5"
+              "color_primary": "#B8876E",
+              "color_secondary": "#F2E3E5",
+              "streak_color": "#6E1A24",
+              "quadrant": "HU",
+              "energy_pleasantness": "High energy, unpleasant"
             },
             {
               "id": "emotion_inadequacy",
               "name": "Inadequacy",
               "category": "modern",
-              "color_primary": "#785C52",
-              "color_secondary": "#EEE8E5"
+              "color_primary": "#B8876E",
+              "color_secondary": "#E7E5E3",
+              "streak_color": "#2B2927",
+              "quadrant": "LU",
+              "energy_pleasantness": "Low energy, unpleasant"
             },
             {
               "id": "emotion_overwhelmed",
               "name": "Overwhelmed",
               "category": "modern",
-              "color_primary": "#785C52",
-              "color_secondary": "#EEE8E5"
+              "color_primary": "#B8876E",
+              "color_secondary": "#F2E3E5",
+              "streak_color": "#6E1A24",
+              "quadrant": "HU",
+              "energy_pleasantness": "High energy, unpleasant"
             },
             {
               "id": "emotion_eco_anxiety",
               "name": "Eco-Anxiety",
               "category": "modern",
-              "color_primary": "#785C52",
-              "color_secondary": "#EEE8E5"
+              "color_primary": "#B8876E",
+              "color_secondary": "#F2E3E5",
+              "streak_color": "#6E1A24",
+              "quadrant": "HU",
+              "energy_pleasantness": "High energy, unpleasant"
             },
             {
               "id": "emotion_confusion",
               "name": "Confusion",
               "category": "modern",
-              "color_primary": "#785C52",
-              "color_secondary": "#EEE8E5"
+              "color_primary": "#B8876E",
+              "color_secondary": "#F2E3E5",
+              "streak_color": "#6E1A24",
+              "quadrant": "HU",
+              "energy_pleasantness": "High energy, unpleasant"
             },
             {
               "id": "emotion_doubt",
               "name": "Doubt",
               "category": "negative",
               "color_primary": "#B8876E",
-              "color_secondary": "#F3E9E4"
+              "color_secondary": "#E7E5E3",
+              "streak_color": "#2B2927",
+              "quadrant": "LU",
+              "energy_pleasantness": "Low energy, unpleasant"
             },
             {
               "id": "emotion_disappointment",
               "name": "Disappointment",
               "category": "negative",
               "color_primary": "#B8876E",
-              "color_secondary": "#F3E9E4"
+              "color_secondary": "#E7E5E3",
+              "streak_color": "#2B2927",
+              "quadrant": "LU",
+              "energy_pleasantness": "Low energy, unpleasant"
             },
             {
               "id": "emotion_weary",
               "name": "Weary",
               "category": "negative",
-              "color_primary": "#785C52",
-              "color_secondary": "#EEE8E5"
+              "color_primary": "#B8876E",
+              "color_secondary": "#E7E5E3",
+              "streak_color": "#2B2927",
+              "quadrant": "LU",
+              "energy_pleasantness": "Low energy, unpleasant"
             }
           ],
           "bubble_props": {
