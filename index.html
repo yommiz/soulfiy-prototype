@@ -251,12 +251,13 @@ A.x -= dx * push * 2 * wa / tw; A.y -= dy * push * 2 * wa / tw; B.x += dx * push
 items.forEach((it) => { if (it.fix) return; it.x += (it.sx - it.x) * 0.012; it.y += (it.sy - it.y) * 0.012;
 const my = 238 - it.d / 2 - 6; it.y = Math.max(-my, Math.min(my, it.y)); it.x = Math.max(-500, Math.min(500, it.x)); });
 }
-const tone = { Joy:'w', Gratitude:'w', Hope:'w', Awe:'w', Yearning:'w', Peace:'w', Anxiety:'c', Sadness:'c', Grief:'c', Loneliness:'c', Despair:'c', Doubt:'c', Disappointment:'c', Anger:'b', Frustration:'b', Fear:'b', Shame:'b', Guilt:'b', Betrayal:'b', Apathy:'n', Emptiness:'n', Overwhelmed:'n', Confusion:'n', 'Need Guidance':'n', FOMO:'n', Inadequacy:'n', 'Eco-Anxiety':'n', Weary:'n' };
+const tone = { Joy:'HP', Hope:'HP', Awe:'HP', Gratitude:'LP', Peace:'LP', Anxiety:'HU', Fear:'HU', Anger:'HU', Frustration:'HU', FOMO:'HU', Overwhelmed:'HU', 'Eco-Anxiety':'HU', Betrayal:'HU', Confusion:'HU', Yearning:'LU', Guilt:'LU', Shame:'LU', Sadness:'LU', Grief:'LU', Loneliness:'LU', Despair:'LU', Apathy:'LU', Emptiness:'LU', Weary:'LU', Doubt:'LU', Disappointment:'LU', Inadequacy:'LU', 'Need Guidance':'LU' };
+const BASE = '184,135,110';
 const tones = {
-w: { rgb: '249,248,246', a: 0.62, fg: '#1A1614', qa: 0.96, qfg: '#1A1614' },
-c: { rgb: '184,135,110', a: 0.5, fg: '#F9F8F6', qa: 0.95, qfg: '#1A1614' },
-b: { rgb: '110,26,36', a: 0.72, fg: '#F9F8F6', qa: 0.95, qfg: '#F9F8F6' },
-n: { rgb: '120,92,82', a: 0.55, fg: '#F9F8F6', qa: 0.95, qfg: '#F9F8F6' }
+HP: { rgb: BASE, a: 0.92, fg: '#1A1614', s: '230,95,43' },
+HU: { rgb: BASE, a: 0.92, fg: '#1A1614', s: '110,26,36' },
+LP: { rgb: BASE, a: 0.92, fg: '#1A1614', s: '249,248,246' },
+LU: { rgb: BASE, a: 0.92, fg: '#1A1614', s: '43,41,39' }
 };
 
 
@@ -334,10 +335,10 @@ function styleBubbles() {
     el.wrap.style.zIndex = sel ? 5 : 1;
     const b = el.btn;
     b.style.transform = 'scale(' + (sel ? 1.3 : 1) + ')';
-    b.style.background = hi + (sel ? 'rgba(230,95,43,0.94)' : 'rgba(' + t.rgb + ',' + t.a + ')');
+    b.style.background = hi + (sel ? 'rgba(230,95,43,0.94)' : 'linear-gradient(115deg, rgba(' + t.rgb + ',' + t.a + ') 0 56%, rgba(' + t.s + ',0.95) 56% 66%, rgba(' + t.rgb + ',' + t.a + ') 66%)');
     b.style.color = sel ? '#1A1614' : t.fg;
     b.style.border = sel ? '1.5px solid rgba(255,214,190,0.9)' : '1px solid rgba(249,248,246,0.3)';
-    b.style.boxShadow = sel ? 'inset 0 0 18px rgba(255,255,255,0.25), 0 0 0 3px rgba(230,95,43,0.3), 0 0 40px rgba(230,95,43,0.7)' : 'inset 0 0 22px rgba(249,248,246,0.10), 0 0 26px rgba(' + t.rgb + ',0.28)';
+    b.style.boxShadow = sel ? 'inset 0 0 18px rgba(255,255,255,0.25), 0 0 0 3px rgba(230,95,43,0.3), 0 0 40px rgba(230,95,43,0.7)' : 'inset 0 0 22px rgba(249,248,246,0.10), 0 0 26px rgba(' + t.s + ',0.32)';
   });
 }
 function buildBubbles() {
