@@ -57,8 +57,9 @@ Early signals favour **continuing**: the promise lands, simplicity is praised, a
 4. **Label readability** (A7), especially with an older tester.
 5. Confirm the exact age band of S1 and S2.
 
-## Changes applied (v4.1, 13 Dec 2026): bubble styling from tester feedback
+## Changes applied (v4.1 and v4.2, 13 Dec 2026): bubble styling from tester feedback
 Source: tester feedback (round 1), relayed by Yommi. A tester suggested one uplifting earthy base tone for all bubbles, with a coloured streak that groups them by energy and pleasantness.
+- v4.2: the diagonal streak is now a half-ring along the lower outer edge, in the same quadrant colours. Yommi asked for it after reviewing v4.1, which read as too heavy.
 - All 28 bubbles use one earthy base (clay #B8876E, ink text). The streak colour shows the quadrant: high energy and pleasant (Joy, Hope, Awe) amber; high energy and unpleasant (Anxiety, Fear, Anger, Frustration, FOMO, Overwhelmed, Eco-Anxiety, Betrayal, Confusion) burgundy; low energy and pleasant (Gratitude, Peace) paper; low energy and unpleasant (the other 14) charcoal.
 - The classification is a first pass by Claude and should be checked with testers. Quadrant is in `context/screens.json` (field `quadrant`).
 - Not yet tested with users. The palette B/C URL variants still override the bubble colours in the landing demo only.

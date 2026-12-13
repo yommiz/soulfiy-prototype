@@ -335,7 +335,9 @@ function styleBubbles() {
     el.wrap.style.zIndex = sel ? 5 : 1;
     const b = el.btn;
     b.style.transform = 'scale(' + (sel ? 1.3 : 1) + ')';
-    b.style.background = hi + (sel ? 'rgba(230,95,43,0.94)' : 'linear-gradient(115deg, rgba(' + t.rgb + ',' + t.a + ') 0 56%, rgba(' + t.s + ',0.95) 56% 66%, rgba(' + t.rgb + ',' + t.a + ') 66%)');
+    b.style.background = hi + (sel ? 'rgba(230,95,43,0.94)' : 'rgba(' + t.rgb + ',' + t.a + ')');
+    const rg = b.querySelector('.streak');
+    if (rg) rg.style.background = sel ? 'none' : 'conic-gradient(from 90deg, rgba(' + t.s + ',1) 0 180deg, transparent 180deg 360deg)';
     b.style.color = sel ? '#1A1614' : t.fg;
     b.style.border = sel ? '1.5px solid rgba(255,214,190,0.9)' : '1px solid rgba(249,248,246,0.3)';
     b.style.boxShadow = sel ? 'inset 0 0 18px rgba(255,255,255,0.25), 0 0 0 3px rgba(230,95,43,0.3), 0 0 40px rgba(230,95,43,0.7)' : 'inset 0 0 22px rgba(249,248,246,0.10), 0 0 26px rgba(' + t.s + ',0.32)';
@@ -352,7 +354,7 @@ function buildBubbles() {
     wrap.style.cssText = 'position:absolute;left:' + Math.round(600 + p.x - d / 2) + 'px;top:' + Math.round(240 + p.y - d / 2) + 'px;width:' + d + 'px;height:' + d + 'px;animation:' + (i % 2 ? 'floatA ' : 'floatB ') + (5.5 + (i % 5) * 0.8) + 's ease-in-out ' + (-(i * 0.9)) + 's infinite';
     const btn = document.createElement('button');
     btn.style.cssText = "position:relative;width:100%;height:100%;border-radius:50%;padding:0;cursor:pointer;display:grid;place-items:center;text-align:center;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);transition:transform .35s cubic-bezier(.3,1.4,.5,1),box-shadow .3s,background .3s;font-family:'Instrument Sans',sans-serif;font-weight:700;font-size:" + fs + 'px';
-    btn.innerHTML = '<span aria-hidden="true" style="position:absolute;inset:7px;border-radius:50%;border:2px solid transparent;border-top-color:rgba(255,255,255,0.4);border-left-color:rgba(255,255,255,0.16);transform:rotate(-18deg);pointer-events:none"></span><span style="position:relative;white-space:pre;text-align:center;line-height:1.05">' + n.replace(' ', '\n') + '</span>';
+    btn.innerHTML = '<span class="streak" aria-hidden="true" style="position:absolute;inset:0;border-radius:50%;pointer-events:none;-webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 9px));mask:radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 9px))"></span><span aria-hidden="true" style="position:absolute;inset:7px;border-radius:50%;border:2px solid transparent;border-top-color:rgba(255,255,255,0.4);border-left-color:rgba(255,255,255,0.16);transform:rotate(-18deg);pointer-events:none"></span><span style="position:relative;white-space:pre;text-align:center;line-height:1.05">' + n.replace(' ', '\n') + '</span>';
     btn.onclick = () => {
       if (S.moved) return;
       if (S.picked === n) { log('open via second tap: ' + n); openDev(n); }
